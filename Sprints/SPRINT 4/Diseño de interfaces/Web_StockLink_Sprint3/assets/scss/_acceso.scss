@@ -7,7 +7,7 @@
 
 .acceso {
   display: grid;
-  min-height: 100vh;
+  flex: 1;
   grid-template-columns: 1fr;
 
   // En escritorio se muestran dos columnas
@@ -17,7 +17,7 @@
 
   // Columna izquierda: presentación (solo visible en escritorio)
   &__presentacion {
-    position: relativ;
+    position: relative;
     isolation: isolate; // el vídeo queda detrás del contenido sin salirse del panel
     overflow: hidden;
     display: none;
@@ -109,15 +109,6 @@
     justify-content: center;
     padding: 2rem 1.25rem;
     background: var(--sl-bg);
-  }
-
-  // Logo que solo se ve en móvil (en escritorio ya está en la presentación)
-  &__marca {
-    margin-bottom: 2rem;
-
-    @include desde($ancho-escritorio) {
-      display: none;
-    }
   }
 
   &__formulario {
