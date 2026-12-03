@@ -4,13 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="js/tema.js" defer></script>
-    <script src="js/tablas.js" defer></script>
-    <script src="js/formularios.js" defer></script>
-    <script src="js/eliminar.js" defer></script>
-    <title>StockLink · Almacenes</title>
 
-    <meta name="description" content="Gestión de almacenes y su capacidad.">
+    <title>StockLink · Empresas</title>
+    <meta name="description" content="Gestión de las empresas de la cuenta.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,8 +24,8 @@
 
     <div class="aplicacion">
 
-        <!-- Barra lateral -->
-        <aside class="aplicacion__barra-lateral">
+        <!-- Cabecera: barra lateral con logo, menú y usuario -->
+        <header class="aplicacion__barra-lateral">
 
             <div class="logo">
                 <img class="logo__icono" src="assets/svg/logo.svg" alt="" aria-hidden="true">
@@ -117,7 +113,7 @@
                         </li>
 
                         <li>
-                            <a class="navegacion__enlace navegacion__enlace--activo" href="almacenes.html" aria-current="page">
+                            <a class="navegacion__enlace" href="almacenes.html">
                                 <svg class="navegacion__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M3 21V9l9-6 9 6v12M7 21v-9h10v9M7 16h10"/>
                                 </svg>
@@ -135,7 +131,7 @@
                         </li>
 
                         <li>
-                            <a class="navegacion__enlace" href="empresas.html">
+                            <a class="navegacion__enlace navegacion__enlace--activo" href="empresas.html" aria-current="page">
                                 <svg class="navegacion__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 21V4a1 1 0 011-1h8a1 1 0 011 1v17M15 9h3a1 1 0 011 1v11M3 21h18M8 7h4M8 11h4M8 15h4"/>
                                 </svg>
@@ -166,19 +162,21 @@
 
             </div>
 
-        </aside>
+        </header>
 
         <!-- Contenido principal -->
+        <div class="aplicacion__principal">
+
         <main class="aplicacion__contenido">
 
             <header class="aplicacion__cabecera">
 
                 <div>
-                    <h1 class="aplicacion__titulo">Almacenes</h1>
-                    <p class="aplicacion__subtitulo">Empresa: TechParts S.L.</p>
+                    <h1 class="aplicacion__titulo">Empresas</h1>
+                    <p class="aplicacion__subtitulo">Todas las empresas de la cuenta</p>
                 </div>
 
-                <a class="boton boton--principal" href="#formulario">Nuevo almacén</a>
+                <a class="boton boton--principal" href="#formulario">Nueva empresa</a>
 
             </header>
 
@@ -186,31 +184,29 @@
             <section class="panel" aria-labelledby="titulo-listado">
 
                 <header class="panel__cabecera">
-                    <h2 class="panel__titulo" id="titulo-listado">Listado de almacenes</h2>
+                    <h2 class="panel__titulo" id="titulo-listado">Listado de empresas</h2>
                     <span class="panel__informacion">5 elementos</span>
                 </header>
 
-                <form class="barra-herramientas" action="almacenes.html" method="get" role="search">
+                <form class="barra-herramientas" action="empresas.html" method="get" role="search">
 
                     <div class="barra-herramientas__buscador">
-                        <label class="u-solo-lectores" for="buscar">Buscar almacenes</label>
+                        <label class="u-solo-lectores" for="buscar">Buscar empresas</label>
                         <input
                             class="campo__entrada"
                             id="buscar"
                             name="q"
                             type="search"
-                            placeholder="Buscar por nombre o ciudad"
+                            placeholder="Buscar por nombre o CIF"
                         >
                     </div>
 
                     <div class="barra-herramientas__filtro">
-                        <label class="u-solo-lectores" for="filtro-empresa">Filtrar por empresa</label>
-                        <select class="campo__entrada" id="filtro-empresa" name="empresa">
-                            <option value="">Todas las empresas</option>
-                            <option value="1">TechParts S.L.</option>
-                            <option value="2">AgriSur S.A.</option>
-                            <option value="3">MedStore S.L.</option>
-                            <option value="5">Rincoflor S.L.</option>
+                        <label class="u-solo-lectores" for="filtro-estado">Filtrar por estado</label>
+                        <select class="campo__entrada" id="filtro-estado" name="estado">
+                            <option value="">Todos los estados</option>
+                            <option value="activa">Activa</option>
+                            <option value="inactiva">Inactiva</option>
                         </select>
                     </div>
 
@@ -224,10 +220,10 @@
 
                         <thead>
                             <tr>
-                                <th class="tabla-datos__encabezado" scope="col">Almacén</th>
                                 <th class="tabla-datos__encabezado" scope="col">Empresa</th>
-                                <th class="tabla-datos__encabezado" scope="col">Capacidad</th>
-                                <th class="tabla-datos__encabezado" scope="col">Ocupación</th>
+                                <th class="tabla-datos__encabezado" scope="col">Email</th>
+                                <th class="tabla-datos__encabezado" scope="col">Teléfono</th>
+                                <th class="tabla-datos__encabezado" scope="col">Almacenes</th>
                                 <th class="tabla-datos__encabezado" scope="col">Estado</th>
                                 <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
                             </tr>
@@ -236,24 +232,24 @@
                         <tbody>
                             <tr class="tabla-datos__fila">
                                 <td class="tabla-datos__celda">
-                                    <span class="tabla-datos__producto">Central Sevilla</span>
-                                    <span class="tabla-datos__referencia">Sevilla Este, Sevilla</span>
+                                    <span class="tabla-datos__producto">TechParts S.L.</span>
+                                    <span class="tabla-datos__referencia">B00000001</span>
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    TechParts S.L.
+                                    contacto@techparts.es
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    5000 uds.
+                                    954 000 111
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    5000 (100%)
+                                    2
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    <span class="etiqueta etiqueta--peligro">Completo</span>
+                                    <span class="etiqueta etiqueta--correcta">Activa</span>
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -261,19 +257,19 @@
 
                                         <a
                                             class="boton boton--fantasma boton--pequeno"
-                                            href="almacenes.html?editar=1#formulario"
-                                            aria-label="Editar Central Sevilla"
+                                            href="empresas.html?editar=1#formulario"
+                                            aria-label="Editar TechParts S.L."
                                         >
                                             Editar
                                         </a>
 
-                                        <form class="acciones__formulario" action="almacenes.html" method="post">
+                                        <form class="acciones__formulario" action="empresas.html" method="post">
                                             <input type="hidden" name="accion" value="eliminar">
                                             <input type="hidden" name="id" value="1">
                                             <button
                                                 class="boton boton--fantasma boton--pequeno boton--peligro"
                                                 type="submit"
-                                                aria-label="Eliminar Central Sevilla"
+                                                aria-label="Eliminar TechParts S.L."
                                             >
                                                 Eliminar
                                             </button>
@@ -284,24 +280,24 @@
                             </tr>
                             <tr class="tabla-datos__fila">
                                 <td class="tabla-datos__celda">
-                                    <span class="tabla-datos__producto">Logística Norte</span>
-                                    <span class="tabla-datos__referencia">Barañáin, Navarra</span>
+                                    <span class="tabla-datos__producto">AgriSur S.A.</span>
+                                    <span class="tabla-datos__referencia">A00000002</span>
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    TechParts S.L.
+                                    info@agrisur.es
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    3000 uds.
+                                    955 000 222
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    233 (8%)
+                                    1
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    <span class="etiqueta etiqueta--correcta">Disponible</span>
+                                    <span class="etiqueta etiqueta--correcta">Activa</span>
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -309,19 +305,19 @@
 
                                         <a
                                             class="boton boton--fantasma boton--pequeno"
-                                            href="almacenes.html?editar=2#formulario"
-                                            aria-label="Editar Logística Norte"
+                                            href="empresas.html?editar=2#formulario"
+                                            aria-label="Editar AgriSur S.A."
                                         >
                                             Editar
                                         </a>
 
-                                        <form class="acciones__formulario" action="almacenes.html" method="post">
+                                        <form class="acciones__formulario" action="empresas.html" method="post">
                                             <input type="hidden" name="accion" value="eliminar">
                                             <input type="hidden" name="id" value="2">
                                             <button
                                                 class="boton boton--fantasma boton--pequeno boton--peligro"
                                                 type="submit"
-                                                aria-label="Eliminar Logística Norte"
+                                                aria-label="Eliminar AgriSur S.A."
                                             >
                                                 Eliminar
                                             </button>
@@ -332,24 +328,24 @@
                             </tr>
                             <tr class="tabla-datos__fila">
                                 <td class="tabla-datos__celda">
-                                    <span class="tabla-datos__producto">Depósito AgriSur</span>
-                                    <span class="tabla-datos__referencia">Dos Hermanas, Sevilla</span>
+                                    <span class="tabla-datos__producto">MedStore S.L.</span>
+                                    <span class="tabla-datos__referencia">B00000003</span>
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    AgriSur S.A.
+                                    admin@medstore.es
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    2500 uds.
+                                    918 000 333
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    1200 (48%)
+                                    1
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    <span class="etiqueta etiqueta--correcta">Disponible</span>
+                                    <span class="etiqueta etiqueta--correcta">Activa</span>
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -357,19 +353,19 @@
 
                                         <a
                                             class="boton boton--fantasma boton--pequeno"
-                                            href="almacenes.html?editar=3#formulario"
-                                            aria-label="Editar Depósito AgriSur"
+                                            href="empresas.html?editar=3#formulario"
+                                            aria-label="Editar MedStore S.L."
                                         >
                                             Editar
                                         </a>
 
-                                        <form class="acciones__formulario" action="almacenes.html" method="post">
+                                        <form class="acciones__formulario" action="empresas.html" method="post">
                                             <input type="hidden" name="accion" value="eliminar">
                                             <input type="hidden" name="id" value="3">
                                             <button
                                                 class="boton boton--fantasma boton--pequeno boton--peligro"
                                                 type="submit"
-                                                aria-label="Eliminar Depósito AgriSur"
+                                                aria-label="Eliminar MedStore S.L."
                                             >
                                                 Eliminar
                                             </button>
@@ -380,24 +376,24 @@
                             </tr>
                             <tr class="tabla-datos__fila">
                                 <td class="tabla-datos__celda">
-                                    <span class="tabla-datos__producto">Almacén MedStore</span>
-                                    <span class="tabla-datos__referencia">Alcalá de Henares, Madrid</span>
+                                    <span class="tabla-datos__producto">LogiExpress S.L.</span>
+                                    <span class="tabla-datos__referencia">B00000004</span>
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    MedStore S.L.
+                                    hola@logiexpress.es
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    1500 uds.
+                                    948 000 444
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    1350 (90%)
+                                    0
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    <span class="etiqueta etiqueta--advertencia">Casi lleno</span>
+                                    <span class="etiqueta etiqueta--advertencia">Inactiva</span>
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -405,19 +401,19 @@
 
                                         <a
                                             class="boton boton--fantasma boton--pequeno"
-                                            href="almacenes.html?editar=4#formulario"
-                                            aria-label="Editar Almacén MedStore"
+                                            href="empresas.html?editar=4#formulario"
+                                            aria-label="Editar LogiExpress S.L."
                                         >
                                             Editar
                                         </a>
 
-                                        <form class="acciones__formulario" action="almacenes.html" method="post">
+                                        <form class="acciones__formulario" action="empresas.html" method="post">
                                             <input type="hidden" name="accion" value="eliminar">
                                             <input type="hidden" name="id" value="4">
                                             <button
                                                 class="boton boton--fantasma boton--pequeno boton--peligro"
                                                 type="submit"
-                                                aria-label="Eliminar Almacén MedStore"
+                                                aria-label="Eliminar LogiExpress S.L."
                                             >
                                                 Eliminar
                                             </button>
@@ -428,24 +424,24 @@
                             </tr>
                             <tr class="tabla-datos__fila">
                                 <td class="tabla-datos__celda">
-                                    <span class="tabla-datos__producto">Cámara Rincoflor</span>
-                                    <span class="tabla-datos__referencia">Mercasevilla, Sevilla</span>
+                                    <span class="tabla-datos__producto">Rincoflor S.L.</span>
+                                    <span class="tabla-datos__referencia">B00000005</span>
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    Rincoflor S.L.
+                                    ventas@rincoflor.es
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    1500 uds.
+                                    955 000 555
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--numerica">
-                                    620 (41%)
+                                    1
                                 </td>
 
                                 <td class="tabla-datos__celda">
-                                    <span class="etiqueta etiqueta--correcta">Disponible</span>
+                                    <span class="etiqueta etiqueta--correcta">Activa</span>
                                 </td>
 
                                 <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -453,19 +449,19 @@
 
                                         <a
                                             class="boton boton--fantasma boton--pequeno"
-                                            href="almacenes.html?editar=5#formulario"
-                                            aria-label="Editar Cámara Rincoflor"
+                                            href="empresas.html?editar=5#formulario"
+                                            aria-label="Editar Rincoflor S.L."
                                         >
                                             Editar
                                         </a>
 
-                                        <form class="acciones__formulario" action="almacenes.html" method="post">
+                                        <form class="acciones__formulario" action="empresas.html" method="post">
                                             <input type="hidden" name="accion" value="eliminar">
                                             <input type="hidden" name="id" value="5">
                                             <button
                                                 class="boton boton--fantasma boton--pequeno boton--peligro"
                                                 type="submit"
-                                                aria-label="Eliminar Cámara Rincoflor"
+                                                aria-label="Eliminar Rincoflor S.L."
                                             >
                                                 Eliminar
                                             </button>
@@ -480,15 +476,15 @@
 
                 </div>
 
-                <nav class="paginacion" aria-label="Paginación de almacenes">
+                <nav class="paginacion" aria-label="Paginación de empresas">
 
                     <p class="paginacion__resumen">Mostrando 1–5 de 5</p>
 
                     <ul class="paginacion__lista">
                         <li>
-                            <a class="paginacion__enlace paginacion__enlace--desactivado" href="#" aria-disabled="true">
+                            <span class="paginacion__enlace paginacion__enlace--desactivado">
                                 Anterior
-                            </a>
+                            </span>
                         </li>
 
                         <li>
@@ -496,9 +492,9 @@
                         </li>
 
                         <li>
-                            <a class="paginacion__enlace paginacion__enlace--desactivado" href="#" aria-disabled="true">
+                            <span class="paginacion__enlace paginacion__enlace--desactivado">
                                 Siguiente
-                            </a>
+                            </span>
                         </li>
                     </ul>
 
@@ -510,13 +506,13 @@
             <section class="panel" id="formulario" aria-labelledby="titulo-formulario">
 
                 <header class="panel__cabecera">
-                    <h2 class="panel__titulo" id="titulo-formulario">Nuevo almacén</h2>
+                    <h2 class="panel__titulo" id="titulo-formulario">Nueva empresa</h2>
                     <span class="panel__informacion">Los campos con * son obligatorios</span>
                 </header>
 
                 <div class="panel__contenido">
 
-                    <form class="formulario" action="almacenes.html" method="post" novalidate>
+                    <form class="formulario" action="empresas.html" method="post" novalidate>
 
                         <!-- Vacío al crear. En modo edición lleva el id del registro -->
                         <input type="hidden" name="id" value="">
@@ -526,72 +522,63 @@
                             <div class="campo formulario__campo">
 
                                 <div class="campo__cabecera">
-                                    <label class="campo__etiqueta" for="nombre">Nombre *</label>
+                                    <label class="campo__etiqueta" for="razon-social">Razón social *</label>
                                 </div>
 
-                                <input class="campo__entrada" id="nombre" name="nombre" type="text" placeholder="Nombre del almacén" required>
+                                <input class="campo__entrada" id="razon-social" name="razonSocial" type="text" placeholder="Nombre de la empresa" required>
 
                             </div>
 
                             <div class="campo formulario__campo">
 
                                 <div class="campo__cabecera">
-                                    <label class="campo__etiqueta" for="empresa">Empresa *</label>
+                                    <label class="campo__etiqueta" for="cif">CIF *</label>
                                 </div>
 
-                                <select class="campo__entrada" id="empresa" name="empresa" required>
-                                    <option value="">Selecciona una opción</option>
-                                    <option value="1">TechParts S.L.</option>
-                                    <option value="2">AgriSur S.A.</option>
-                                    <option value="3">MedStore S.L.</option>
-                                    <option value="5">Rincoflor S.L.</option>
-                                </select>
+                                <input class="campo__entrada" id="cif" name="cif" type="text" placeholder="B00000000" required>
 
                             </div>
 
                             <div class="campo formulario__campo">
+
+                                <div class="campo__cabecera">
+                                    <label class="campo__etiqueta" for="email">Email *</label>
+                                </div>
+
+                                <input class="campo__entrada" id="email" name="email" type="email" placeholder="contacto@empresa.es" required>
+
+                            </div>
+
+                            <div class="campo formulario__campo">
+
+                                <div class="campo__cabecera">
+                                    <label class="campo__etiqueta" for="telefono">Teléfono</label>
+                                </div>
+
+                                <input class="campo__entrada" id="telefono" name="telefono" type="tel" placeholder="954 000 000">
+
+                            </div>
+
+                            <div class="campo formulario__campo formulario__campo--completo">
 
                                 <div class="campo__cabecera">
                                     <label class="campo__etiqueta" for="direccion">Dirección</label>
                                 </div>
 
-                                <input class="campo__entrada" id="direccion" name="direccion" type="text" placeholder="Calle y número">
+                                <input class="campo__entrada" id="direccion" name="direccion" type="text" placeholder="Calle, número, ciudad">
 
                             </div>
 
                             <div class="campo formulario__campo">
 
                                 <div class="campo__cabecera">
-                                    <label class="campo__etiqueta" for="ciudad">Ciudad y provincia *</label>
+                                    <label class="campo__etiqueta" for="estado">Estado *</label>
                                 </div>
 
-                                <input class="campo__entrada" id="ciudad" name="ciudad" type="text" placeholder="Sevilla, Sevilla" required>
-
-                            </div>
-
-                            <div class="campo formulario__campo">
-
-                                <div class="campo__cabecera">
-                                    <label class="campo__etiqueta" for="capacidad">Capacidad máxima (uds.) *</label>
-                                </div>
-
-                                <input class="campo__entrada" id="capacidad" name="capacidad" type="number" placeholder="5000" min="1" required>
-
-                            </div>
-
-                            <div class="campo formulario__campo">
-
-                                <div class="campo__cabecera">
-                                    <label class="campo__etiqueta" for="categoria">Categoría principal</label>
-                                </div>
-
-                                <select class="campo__entrada" id="categoria" name="categoria">
+                                <select class="campo__entrada" id="estado" name="estado" required>
                                     <option value="">Selecciona una opción</option>
-                                    <option value="1">Periféricos</option>
-                                    <option value="2">Ordenadores</option>
-                                    <option value="3">Pantallas</option>
-                                    <option value="4">Almacenamiento</option>
-                                    <option value="5">Flor cortada</option>
+                                    <option value="activa">Activa</option>
+                                    <option value="inactiva">Inactiva</option>
                                 </select>
 
                             </div>
@@ -599,8 +586,8 @@
                         </div>
 
                         <div class="formulario__acciones">
-                            <a class="boton boton--fantasma" href="almacenes.html">Cancelar</a>
-                            <button class="boton boton--principal" type="submit">Guardar almacén</button>
+                            <a class="boton boton--fantasma" href="empresas.html">Cancelar</a>
+                            <button class="boton boton--principal" type="submit">Guardar empresa</button>
                         </div>
 
                     </form>
@@ -610,6 +597,12 @@
             </section>
 
         </main>
+
+        <footer class="pie">
+            <p>&copy; 2026 StockLink · Proyecto intermodular de 2º de DAW</p>
+        </footer>
+
+        </div>
 
     </div>
 

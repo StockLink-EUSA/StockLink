@@ -13,6 +13,7 @@
 // 2. Estructura de las páginas
 @use "acceso";
 @use "aplicacion";
+@use "estructura";
 
 // 3. Componentes
 @use "navegacion";
@@ -20,6 +21,8 @@
 @use "tarjetas";
 @use "datos";
 @use "listados";
-
-// 4. Animaciones (va el último para poder ajustar los componentes anteriores)
 @use "animaciones";
+
+// 4. Animaciones: desactivadas porque css/main.css no las incluye.
+// Para recuperarlas, descomentar la línea siguiente y recompilar.
+// @use "animaciones";

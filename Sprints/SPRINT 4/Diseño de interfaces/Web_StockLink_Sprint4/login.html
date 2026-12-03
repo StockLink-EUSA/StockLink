@@ -5,28 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>StockLink · Crear cuenta</title>
-  <meta name="description" content="Crea tu cuenta de StockLink y emfooterza a gestionar tu inventario.">
+  <title>StockLink · Iniciar sesión</title>
+  <meta name="description" content="Accede a tu panel de control de StockLink.">
 
+  <!-- Precarga de las fuentes de Google antes de cargarlas, para que se vean rápido -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
-
+  <!-- Tipografías: Work Sans para texto general, JetBrains Mono para datos/código -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Hoja de estilos principal (tema oscuro por defecto) -->
   <link rel="stylesheet" href="assets/css/main.css">
+  <!-- Hoja de estilos alternativa para el tema claro -->
   <link rel="alternate stylesheet" href="assets/css/light.css" title="Claro">
   <!-- Controla el vídeo de fondo: carga solo en escritorio y permite pausarlo -->
   <script src="js/fondo-video.js" defer></script>
   <script src="js/tema.js" defer></script>
 </head>
 
-<body>
+<body class="pagina-acceso">
 
+  <!-- Cabecera de las pantallas de acceso -->
+  <header class="cabecera-acceso">
+    <div class="logo">
+      <svg class="logo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 3l4 2.3v4.6L12 12.2 8 9.9V5.3L12 3zM6 12.8l4 2.3v4.6L6 22l-4-2.3v-4.6l4-2.3zm12 0l4 2.3v4.6L18 22l-4-2.3v-4.6l4-2.3z" />
+      </svg>
+      <span class="logo__nombre">StockLink</span>
+      <span class="logo__version">v1.0.0</span>
+    </div>
+
+    <nav aria-label="Navegación de acceso">
+      <ul class="cabecera-acceso__lista">
+        <li><a class="navegacion__enlace navegacion__enlace--activo" href="login.html" aria-current="page">Iniciar sesión</a></li>
+        <li><a class="navegacion__enlace" href="register.html">Crear cuenta</a></li>
+      </ul>
+    </nav>
+  </header>
   <main class="acceso">
 
-    <!-- Lado izquierdo: misma presentación de marca que en login.html (contenido duplicado a propósito, por simplicidad del wireframe) -->
+    <!-- Lado izquierdo: presentación de la marca y funcionalidades (solo visible en pantallas grandes) -->
     <section class="acceso__presentacion" aria-label="Presentación de StockLink">
 
       <!-- Vídeo de fondo decorativo: sin sonido, en bucle, con póster si no se reproduce -->
@@ -38,24 +56,12 @@
         </video>
       </div>
 
-      <div class="logo">
-
-        <svg class="logo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-          aria-hidden="true">
-          <path
-            d="M12 3l4 2.3v4.6L12 12.2 8 9.9V5.3L12 3zM6 12.8l4 2.3v4.6L6 22l-4-2.3v-4.6l4-2.3zm12 0l4 2.3v4.6L18 22l-4-2.3v-4.6l4-2.3z" />
-        </svg>
-
-        <span class="logo__nombre">StockLink</span>
-        <span class="logo__version">v1.0.0</span>
-
-      </div>
 
       <div class="acceso__contenido">
 
-        <h1 class="acceso__titulo">
+        <p class="acceso__titulo">
           Gestión de inventario para empresas modernas
-        </h1>
+        </p>
 
         <p class="acceso__descripcion">
           Controla tu stock de múltiples almacenes y empresas desde
@@ -63,6 +69,7 @@
           y accede a informes detallados.
         </p>
 
+        <!-- Lista de 3 funcionalidades destacadas, cada una con icono + título + texto -->
         <ul class="acceso__funcionalidades">
 
           <li class="funcionalidad">
@@ -141,55 +148,24 @@
 
     </section>
 
-    <!-- Lado derecho: formulario de registro -->
+    <!-- Lado derecho: formulario de acceso -->
     <section class="acceso__panel">
 
-      <!-- Logo que solo se ve en móvil -->
-      <div class="acceso__marca">
 
-        <div class="logo">
-
-          <svg class="logo__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            aria-hidden="true">
-            <path
-              d="M12 3l4 2.3v4.6L12 12.2 8 9.9V5.3L12 3zM6 12.8l4 2.3v4.6L6 22l-4-2.3v-4.6l4-2.3zm12 0l4 2.3v4.6L18 22l-4-2.3v-4.6l4-2.3z" />
-          </svg>
-
-          <span class="logo__nombre">StockLink</span>
-
-        </div>
-      </div>
-
-      <!-- Formulario de alta: crea usuario + empresa a la vez. Envía (demo) a login.html -->
-      <form class="acceso__formulario" action="login.html" method="post" novalidate>
+      <!-- Formulario de login. En esta demo envía por GET directamente al dashboard (sin backend real) -->
+      <form class="acceso__formulario" action="dashboard.html" method="get" novalidate>
 
         <div class="acceso__cabecera">
-
-          <h2 class="acceso__encabezado">Crear cuenta</h2>
+          <h1 class="acceso__encabezado">Iniciar sesión</h1>
 
           <p class="acceso__subtitulo">
-            Empieza a gestionar tu inventario
+            Accede a tu panel de control
           </p>
-
         </div>
 
         <div class="acceso__campos">
 
-          <!-- Nombre del usuario -->
-          <div class="campo">
-
-            <div class="campo__cabecera">
-              <label class="campo__etiqueta" for="nombre">
-                Nombre completo
-              </label>
-            </div>
-
-            <input class="campo__entrada" id="nombre" name="nombre" type="text" placeholder="Nombre y apellidos"
-              autocomplete="name" required>
-
-          </div>
-
-          <!-- Email de acceso -->
+          <!-- Campo de email -->
           <div class="campo">
 
             <div class="campo__cabecera">
@@ -203,69 +179,35 @@
 
           </div>
 
-          <!-- Nombre de la empresa que se crea junto con el usuario (alta inicial multiempresa) -->
+          <!-- Campo de contraseña, con botón para mostrar/ocultar el texto -->
           <div class="campo">
 
             <div class="campo__cabecera">
-              <label class="campo__etiqueta" for="empresa">
-                Nombre de la empresa
-              </label>
-            </div>
-
-            <input class="campo__entrada" id="empresa" name="empresa" type="text" placeholder="Nombre de la empresa"
-              autocomplete="organization" required>
-
-          </div>
-
-          <!-- Contraseña, mínimo 8 caracteres -->
-          <div class="campo">
-
-            <div class="campo__cabecera">
-              <label class="campo__etiqueta" for="contrasena">
+              <label class="campo__etiqueta" for="password">
                 Contraseña
               </label>
 
-              <button class="campo__alternar" type="button" data-toggle-password="contrasena"
-                aria-controls="contrasena">
+              <button class="campo__alternar" type="button" data-toggle-password="password" aria-controls="password">
                 Mostrar
               </button>
             </div>
 
-            <input class="campo__entrada" id="contrasena" name="contrasena" type="password"
-              placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
-
-          </div>
-
-          <!-- Confirmación de contraseña (validación de coincidencia pendiente de hacerse en el backend/JS) -->
-          <div class="campo">
-
-            <div class="campo__cabecera">
-              <label class="campo__etiqueta" for="confirmar-contrasena">
-                Confirmar contraseña
-              </label>
-
-              <button class="campo__alternar" type="button" data-toggle-password="confirmar-contrasena"
-                aria-controls="confirmar-contrasena">
-                Mostrar
-              </button>
-            </div>
-
-            <input class="campo__entrada" id="confirmar-contrasena" name="confirmarContrasena" type="password"
-              placeholder="Repite la contraseña" minlength="8" autocomplete="new-password" required>
+            <input class="campo__entrada" id="password" name="password" type="password" placeholder="••••••••"
+              autocomplete="current-password" required>
 
           </div>
 
         </div>
 
         <button class="boton boton--principal boton--bloque" type="submit">
-          Crear cuenta
+          Entrar
         </button>
 
-        <!-- Enlace de vuelta al login -->
-        <p class="acceso__footer">
-          ¿Ya tienes cuenta?
-          <a class="acceso__enlace" href="login.html">
-            Iniciar sesión
+        <!-- Enlace a la página de registro -->
+        <p class="acceso__pie">
+          ¿No tienes cuenta?
+          <a class="acceso__enlace" href="register.html">
+            Crear cuenta
           </a>
         </p>
 
@@ -275,6 +217,9 @@
 
   </main>
 
+  <footer class="pie">
+      <p>&copy; 2026 StockLink · Proyecto intermodular de 2º de DAW</p>
+  </footer>
 </body>
 
 </html>

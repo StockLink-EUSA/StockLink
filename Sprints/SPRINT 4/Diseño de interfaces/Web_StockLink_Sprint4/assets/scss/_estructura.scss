@@ -1,0 +1,39 @@
+// =============================================================
+// ESTRUCTURA: cabecera de acceso y pie de página
+// =============================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.pagina-acceso {
+  @include flex-columna(0);
+  min-height: 100vh;
+}
+
+.cabecera-acceso {
+  @include flex-fila($justificar: space-between, $hueco: 1rem);
+  flex-wrap: wrap;
+  padding: 0.75rem 1.25rem;
+  background: var(--sl-bg-panel);
+  border-bottom: 1px solid var(--sl-border);
+
+  &__lista {
+    @include flex-fila($hueco: 0.25rem);
+  }
+}
+
+.aplicacion__principal {
+  @include flex-columna(0);
+  min-width: 0;
+
+  .aplicacion__contenido {
+    flex: 1;
+  }
+}
+
+.pie {
+  padding: 1rem 1.25rem;
+  font-size: $texto-minimo;
+  color: var(--sl-text-muted);
+  text-align: center;
+  border-top: 1px solid var(--sl-border);
+}
