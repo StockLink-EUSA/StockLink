@@ -1,0 +1,28 @@
+
+services:
+
+  # Nombre del servicio que vamos a desplegar.
+  stocklink:
+
+    # Indicamos que Docker debe construir la imagen
+    # utilizando el Dockerfile que tenemos preparado.
+    build:
+      # El contexto es la carpeta padre de Docker.
+      # Así Docker puede acceder a todos los archivos
+      # HTML, CSS, JS y assets del proyecto.
+      context: ..
+
+      # Ruta del Dockerfile respecto al contexto.
+      dockerfile: Docker/Dockerfile
+
+    # Nombre que tendrá nuestro contenedor.
+    container_name: stocklink-sprint4
+
+    # Conectamos el puerto 8080 de nuestro ordenador
+    # con el puerto 80 del contenedor.
+    ports:
+      - "8080:80"
+
+    # Si el contenedor se detiene inesperadamente,
+    # Docker intentará iniciarlo de nuevo.
+    restart: unless-stopped
