@@ -1,0 +1,65 @@
+<%- include('../../partials/inicio', { titulo: 'Productos', seccion: 'productos', boton: 'Nuevo producto' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de productos</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'productos', placeholder: 'Buscar por nombre o referencia', selects: [{ nombre: 'categoria', etiqueta: 'Filtrar por categoría', todos: 'Todas las categorías', opciones: categorias.map((c) => [c.id, c.nombre]) }, { nombre: 'estado', etiqueta: 'Filtrar por estado', todos: 'Todos los estados', opciones: [['correcto', 'Correcto'], ['bajo', 'Stock bajo'], ['critico', 'Crítico']] }] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Producto</th>
+          <th class="tabla-datos__encabezado" scope="col">Categoría</th>
+          <th class="tabla-datos__encabezado" scope="col">Precio coste</th>
+          <th class="tabla-datos__encabezado" scope="col">Stock</th>
+          <th class="tabla-datos__encabezado" scope="col">Estado</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda">
+              <div class="producto">
+                <%- include('../../partials/miniatura', { producto: f }) %>
+                <div class="producto__texto">
+                  <span class="tabla-datos__producto"><%= f.nombre %></span>
+                  <span class="tabla-datos__referencia"><%= f.referencia %></span>
+                </div>
+              </div>
+            </td>
+            <td class="tabla-datos__celda"><%= f.categoria %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= formato.euros(f.precioCoste) %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.stock %> uds.</td>
+            <td class="tabla-datos__celda"><%- include('../../partials/estado-stock', { estado: f.estado }) %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'productos', id: f.id, nombre: f.nombre }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="6">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'productos', entidad: 'producto', titulo: 'Nuevo producto' }) %>
+<%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'referencia', etiqueta: 'Referencia', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría', tipo: 'select', obligatorio: true, opciones: categorias.map((c) => [c.id, c.nombre]) }) %>
+<%- include('../../partials/campo', { nombre: 'empresaId', etiqueta: 'Empresa', tipo: 'select', obligatorio: true, opciones: empresas.map((e) => [e.id, e.razonSocial]) }) %>
+<%- include('../../partials/campo', { nombre: 'precioCoste', etiqueta: 'Precio de coste (€)', tipo: 'number', obligatorio: true, atributos: 'min="0" step="0.01"' }) %>
+<%- include('../../partials/campo', { nombre: 'precioVenta', etiqueta: 'Precio de venta (€)', tipo: 'number', atributos: 'min="0" step="0.01"' }) %>
+<%- include('../../partials/campo', { nombre: 'stockMinimo', etiqueta: 'Stock mínimo', tipo: 'number', obligatorio: true, atributos: 'min="0" step="1"', ayuda: 'Al llegar a este valor se genera una alerta. El stock se añade registrando una entrada.' }) %>
+<%- include('../../partials/campo', { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', completo: true }) %>
+<%- include('../../partials/form-fin', { seccion: 'productos', entidad: 'producto' }) %>
+
+<%- include('../../partials/fin') %>

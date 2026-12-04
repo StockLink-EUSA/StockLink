@@ -1,0 +1,19 @@
+<%
+const enlace = (n) => '?' + new URLSearchParams({ ...Object.fromEntries(Object.entries(filtros).filter(([, v]) => v)), pagina: n });
+%>
+<nav class="paginacion" aria-label="Paginación">
+  <p class="paginacion__resumen">Mostrando <%= paginacion.desde %>–<%= paginacion.hasta %> de <%= paginacion.total %></p>
+  <ul class="paginacion__lista">
+    <li>
+      <% if (paginacion.pagina > 1) { %><a class="paginacion__enlace" href="<%= enlace(paginacion.pagina - 1) %>">Anterior</a>
+      <% } else { %><span class="paginacion__enlace paginacion__enlace--desactivado">Anterior</span><% } %>
+    </li>
+    <% for (let n = 1; n <= paginacion.paginas; n++) { %>
+      <li><a class="paginacion__enlace <%= n === paginacion.pagina ? 'paginacion__enlace--activo' : '' %>" href="<%= enlace(n) %>" <%- n === paginacion.pagina ? 'aria-current="page"' : '' %>><%= n %></a></li>
+    <% } %>
+    <li>
+      <% if (paginacion.pagina < paginacion.paginas) { %><a class="paginacion__enlace" href="<%= enlace(paginacion.pagina + 1) %>">Siguiente</a>
+      <% } else { %><span class="paginacion__enlace paginacion__enlace--desactivado">Siguiente</span><% } %>
+    </li>
+  </ul>
+</nav>

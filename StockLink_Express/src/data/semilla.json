@@ -1,0 +1,441 @@
+{
+  "usuarios": [],
+  "empresas": [
+    {
+      "id": 1,
+      "razonSocial": "TechParts S.L.",
+      "cif": "B00000001",
+      "email": "contacto@techparts.es",
+      "telefono": "954 000 111",
+      "direccion": "",
+      "estado": "activa",
+      "usuarioId": 1
+    },
+    {
+      "id": 2,
+      "razonSocial": "AgriSur S.A.",
+      "cif": "A00000002",
+      "email": "info@agrisur.es",
+      "telefono": "955 000 222",
+      "direccion": "",
+      "estado": "activa",
+      "usuarioId": 1
+    },
+    {
+      "id": 3,
+      "razonSocial": "MedStore S.L.",
+      "cif": "B00000003",
+      "email": "admin@medstore.es",
+      "telefono": "918 000 333",
+      "direccion": "",
+      "estado": "activa",
+      "usuarioId": 1
+    },
+    {
+      "id": 4,
+      "razonSocial": "LogiExpress S.L.",
+      "cif": "B00000004",
+      "email": "hola@logiexpress.es",
+      "telefono": "948 000 444",
+      "direccion": "",
+      "estado": "inactiva",
+      "usuarioId": 1
+    },
+    {
+      "id": 5,
+      "razonSocial": "Rincoflor S.L.",
+      "cif": "B00000005",
+      "email": "ventas@rincoflor.es",
+      "telefono": "955 000 555",
+      "direccion": "",
+      "estado": "activa",
+      "usuarioId": 1
+    }
+  ],
+  "almacenes": [
+    {
+      "id": 1,
+      "nombre": "Central Sevilla",
+      "empresaId": 1,
+      "direccion": "",
+      "ciudad": "Sevilla Este, Sevilla",
+      "capacidad": 5000,
+      "categoriaId": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Logística Norte",
+      "empresaId": 1,
+      "direccion": "",
+      "ciudad": "Barañáin, Navarra",
+      "capacidad": 3000,
+      "categoriaId": 1
+    },
+    {
+      "id": 3,
+      "nombre": "Depósito AgriSur",
+      "empresaId": 2,
+      "direccion": "",
+      "ciudad": "Dos Hermanas, Sevilla",
+      "capacidad": 2500,
+      "categoriaId": null
+    },
+    {
+      "id": 4,
+      "nombre": "Almacén MedStore",
+      "empresaId": 3,
+      "direccion": "",
+      "ciudad": "Alcalá de Henares, Madrid",
+      "capacidad": 1500,
+      "categoriaId": null
+    },
+    {
+      "id": 5,
+      "nombre": "Cámara Rincoflor",
+      "empresaId": 5,
+      "direccion": "",
+      "ciudad": "Mercasevilla, Sevilla",
+      "capacidad": 2000,
+      "categoriaId": 5
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Periféricos",
+      "slug": "perifericos",
+      "descripcion": "Ratones, teclados y accesorios de entrada."
+    },
+    {
+      "id": 2,
+      "nombre": "Ordenadores",
+      "slug": "ordenadores",
+      "descripcion": "Equipos de sobremesa y portátiles."
+    },
+    {
+      "id": 3,
+      "nombre": "Pantallas",
+      "slug": "pantallas",
+      "descripcion": "Monitores y proyectores."
+    },
+    {
+      "id": 4,
+      "nombre": "Almacenamiento",
+      "slug": "almacenamiento",
+      "descripcion": "Discos duros, SSD y memorias USB."
+    },
+    {
+      "id": 5,
+      "nombre": "Flor cortada",
+      "slug": "flor-cortada",
+      "descripcion": "Flores frescas de corte: claveles, calas y ramos."
+    }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Rosas rojas",
+      "referencia": "ROS-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 1.1,
+      "precioVenta": null,
+      "stockMinimo": 100,
+      "descripcion": "",
+      "imagen": "rosas-rojas",
+      "imagenAlt": "Caja de rosas rojas"
+    },
+    {
+      "id": 2,
+      "nombre": "Girasoles",
+      "referencia": "GIR-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 0.5,
+      "precioVenta": null,
+      "stockMinimo": 50,
+      "descripcion": "",
+      "imagen": "girasoles",
+      "imagenAlt": "Ramo de girasoles"
+    },
+    {
+      "id": 3,
+      "nombre": "Gerberas",
+      "referencia": "GER-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 0.6,
+      "precioVenta": null,
+      "stockMinimo": 50,
+      "descripcion": "",
+      "imagen": "gerberas",
+      "imagenAlt": "Ramo de gerberas"
+    },
+    {
+      "id": 4,
+      "nombre": "Lilium",
+      "referencia": "LIL-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 0.8,
+      "precioVenta": null,
+      "stockMinimo": 30,
+      "descripcion": "",
+      "imagen": "lilium",
+      "imagenAlt": "Ramo de lilium"
+    },
+    {
+      "id": 5,
+      "nombre": "Claveles rojos",
+      "referencia": "CLA-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 0.4,
+      "precioVenta": null,
+      "stockMinimo": 100,
+      "descripcion": "",
+      "imagen": "claveles",
+      "imagenAlt": "Ramo de claveles rojos"
+    },
+    {
+      "id": 6,
+      "nombre": "Calas de colores",
+      "referencia": "CAL-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 1.1,
+      "precioVenta": null,
+      "stockMinimo": 50,
+      "descripcion": "",
+      "imagen": "calas",
+      "imagenAlt": "Ramo de calas amarillas y rosas"
+    },
+    {
+      "id": 7,
+      "nombre": "Nardos",
+      "referencia": "NAR-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 1.5,
+      "precioVenta": null,
+      "stockMinimo": 40,
+      "descripcion": "",
+      "imagen": "nardos",
+      "imagenAlt": "Ramo de nardos blancos"
+    },
+    {
+      "id": 8,
+      "nombre": "Margaritas blancas",
+      "referencia": "MAR-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 0.6,
+      "precioVenta": null,
+      "stockMinimo": 60,
+      "descripcion": "",
+      "imagen": "margaritas-blancas",
+      "imagenAlt": "Ramo de margaritas blancas"
+    },
+    {
+      "id": 9,
+      "nombre": "Rosas blancas",
+      "referencia": "ROB-001",
+      "categoriaId": 5,
+      "empresaId": 5,
+      "precioCoste": 1.0,
+      "precioVenta": null,
+      "stockMinimo": 40,
+      "descripcion": "",
+      "imagen": "rosas-blancas",
+      "imagenAlt": "Caja de rosas blancas"
+    },
+    {
+      "id": 10,
+      "nombre": "Ratón de oficina",
+      "referencia": "RAT-001",
+      "categoriaId": 1,
+      "empresaId": 1,
+      "precioCoste": 6.5,
+      "precioVenta": null,
+      "stockMinimo": 20,
+      "descripcion": "",
+      "imagen": "",
+      "imagenAlt": ""
+    },
+    {
+      "id": 11,
+      "nombre": "Teclado USB",
+      "referencia": "TEC-001",
+      "categoriaId": 1,
+      "empresaId": 1,
+      "precioCoste": 11.0,
+      "precioVenta": null,
+      "stockMinimo": 20,
+      "descripcion": "",
+      "imagen": "",
+      "imagenAlt": ""
+    },
+    {
+      "id": 12,
+      "nombre": "Portátil 14\"",
+      "referencia": "POR-001",
+      "categoriaId": 2,
+      "empresaId": 1,
+      "precioCoste": 420.0,
+      "precioVenta": null,
+      "stockMinimo": 5,
+      "descripcion": "",
+      "imagen": "",
+      "imagenAlt": ""
+    },
+    {
+      "id": 13,
+      "nombre": "Monitor 24\"",
+      "referencia": "MON-001",
+      "categoriaId": 3,
+      "empresaId": 1,
+      "precioCoste": 95.0,
+      "precioVenta": null,
+      "stockMinimo": 10,
+      "descripcion": "",
+      "imagen": "",
+      "imagenAlt": ""
+    }
+  ],
+  "existenciasIniciales": [
+    {
+      "id": 1,
+      "productoId": 1,
+      "almacenId": 5,
+      "cantidad": 100
+    },
+    {
+      "id": 2,
+      "productoId": 3,
+      "almacenId": 5,
+      "cantidad": 210
+    },
+    {
+      "id": 3,
+      "productoId": 4,
+      "almacenId": 5,
+      "cantidad": 48
+    },
+    {
+      "id": 4,
+      "productoId": 7,
+      "almacenId": 5,
+      "cantidad": 150
+    },
+    {
+      "id": 5,
+      "productoId": 8,
+      "almacenId": 5,
+      "cantidad": 300
+    },
+    {
+      "id": 6,
+      "productoId": 9,
+      "almacenId": 5,
+      "cantidad": 80
+    },
+    {
+      "id": 7,
+      "productoId": 10,
+      "almacenId": 1,
+      "cantidad": 120
+    },
+    {
+      "id": 8,
+      "productoId": 11,
+      "almacenId": 1,
+      "cantidad": 80
+    },
+    {
+      "id": 9,
+      "productoId": 12,
+      "almacenId": 2,
+      "cantidad": 18
+    },
+    {
+      "id": 10,
+      "productoId": 13,
+      "almacenId": 2,
+      "cantidad": 35
+    }
+  ],
+  "movimientos": [
+    {
+      "id": 1,
+      "tipo": "entrada",
+      "fecha": "2026-10-20",
+      "productoId": 2,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 200,
+      "documento": "M-0023",
+      "motivo": "Reposición pedido #M-0023",
+      "usuario": "Administrador"
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "fecha": "2026-10-19",
+      "productoId": 3,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 90,
+      "documento": "CLI-0447",
+      "motivo": "Pedido cliente #CLI-0447",
+      "usuario": "Administrador"
+    },
+    {
+      "id": 3,
+      "tipo": "salida",
+      "fecha": "2026-10-17",
+      "productoId": 1,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 55,
+      "documento": "CLI-0431",
+      "motivo": "Pedido cliente #CLI-0431",
+      "usuario": "Administrador"
+    },
+    {
+      "id": 4,
+      "tipo": "salida",
+      "fecha": "2026-10-15",
+      "productoId": 4,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 30,
+      "documento": "CLI-0436",
+      "motivo": "Pedido cliente #CLI-0436",
+      "usuario": "Administrador"
+    },
+    {
+      "id": 5,
+      "tipo": "entrada",
+      "fecha": "2026-11-17",
+      "productoId": 5,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 400,
+      "documento": "M-0024",
+      "motivo": "Reposición pedido #M-0024",
+      "usuario": "Administrador"
+    },
+    {
+      "id": 6,
+      "tipo": "entrada",
+      "fecha": "2026-11-16",
+      "productoId": 6,
+      "almacenId": 5,
+      "destinoId": null,
+      "cantidad": 220,
+      "documento": "M-0025",
+      "motivo": "Reposición pedido #M-0025",
+      "usuario": "Administrador"
+    }
+  ]
+}

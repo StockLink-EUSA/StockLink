@@ -1,0 +1,71 @@
+const m = require('../models');
+const inventario = require('../models/inventario');
+
+const TIPOS = ['entrada', 'salida', 'traspaso'];
+
+module.exports = {
+  nombre: 'movimientos',
+  modelo: m.movimientos,
+  filtros: ['tipo', 'almacen'],
+
+  filas(req) {
+    return m.movimientos.todos()
+      .map((mov) => {
+        const producto = m.productos.buscar(mov.productoId);
+        return {
+          ...mov,
+          producto,
+          empresaId: producto.empresaId,
+          almacen: String(mov.almacenId),
+          nombreAlmacen: m.almacenes.buscar(mov.almacenId).nombre,
+          nombreDestino: mov.destinoId ? m.almacenes.buscar(mov.destinoId).nombre : null,
+        };
+      })
+      .filter(req.enAmbito)
+      .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id);
+  },
+  textoBusqueda: (f) => `${f.producto.nombre} ${f.producto.referencia} ${f.motivo} ${f.documento} ${f.usuario}`,
+  opciones: (req) => ({
+    productos: m.productos.todos().filter(req.enAmbito),
+    almacenes: m.almacenes.todos().filter(req.enAmbito),
+  }),
+  esVisible: (mov, req) => req.esMio(m.productos.buscar(mov.productoId)),
+  valoresNuevos: () => ({ fecha: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }) }),
+
+  validar(v, { req, registro }) {
+    const mio = { obligatorio: true, permitido: req.esMio };
+    const tipo = v.opcion('tipo', TIPOS, { obligatorio: true });
+    v.fecha('fecha');
+    const producto = v.referencia('productoId', m.productos, mio);
+    const origen = v.referencia('almacenId', m.almacenes, mio);
+    let destino;
+    if (tipo === 'traspaso') {
+      destino = v.referencia('destinoId', m.almacenes, mio);
+      if (destino && destino.id === origen?.id) v.error('destinoId', 'Elige un almacén distinto al de origen.');
+    } else {
+      v.valores.destinoId = null;
+    }
+    v.numero('cantidad', { obligatorio: true, min: 1, entero: true });
+    v.texto('documento', { max: 40 });
+    v.texto('motivo', { max: 300 });
+
+    if (producto && origen && origen.empresaId !== producto.empresaId) v.error('almacenId', 'El almacén no es de la empresa del producto.');
+    if (producto && destino && destino.empresaId !== producto.empresaId) v.error('destinoId', 'El almacén no es de la empresa del producto.');
+    if (!v.valido()) return;
+
+    const otros = m.movimientos.todos().filter((x) => x.id !== registro?.id);
+    const problema = inventario.comprobarMovimientos(
+      [...otros, v.valores],
+      [v.valores.almacenId, v.valores.destinoId, registro?.almacenId, registro?.destinoId],
+    );
+    if (problema) v.error('cantidad', problema);
+  },
+  alCrear: (req, res) => ({ usuario: res.locals.usuario.nombre }),
+
+  impedimentoBorrado(mov) {
+    return inventario.comprobarMovimientos(
+      m.movimientos.todos().filter((x) => x.id !== mov.id),
+      [mov.almacenId, mov.destinoId],
+    );
+  },
+};

@@ -1,0 +1,55 @@
+<%- include('../../partials/inicio', { titulo: 'Empresas', seccion: 'empresas', boton: 'Nueva empresa' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de empresas</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'empresas', placeholder: 'Buscar por nombre, CIF o email', selects: [{ nombre: 'estado', etiqueta: 'Filtrar por estado', todos: 'Todos los estados', opciones: [['activa', 'Activa'], ['inactiva', 'Inactiva']] }] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Empresa</th>
+          <th class="tabla-datos__encabezado" scope="col">Email</th>
+          <th class="tabla-datos__encabezado" scope="col">Teléfono</th>
+          <th class="tabla-datos__encabezado" scope="col">Almacenes</th>
+          <th class="tabla-datos__encabezado" scope="col">Estado</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.razonSocial %></span> <span class="tabla-datos__referencia"><%= f.cif %></span></td>
+            <td class="tabla-datos__celda"><%= f.email %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.telefono || '—' %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.numAlmacenes %></td>
+            <td class="tabla-datos__celda"><span class="etiqueta etiqueta--<%= f.estado === 'activa' ? 'correcta' : 'advertencia' %>"><%= f.estado === 'activa' ? 'Activa' : 'Inactiva' %></span></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'empresas', id: f.id, nombre: f.razonSocial }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="6">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'empresas', entidad: 'empresa', titulo: 'Nueva empresa' }) %>
+<%- include('../../partials/campo', { nombre: 'razonSocial', etiqueta: 'Razón social', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'cif', etiqueta: 'CIF', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'email', etiqueta: 'Email', tipo: 'email', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' }) %>
+<%- include('../../partials/campo', { nombre: 'direccion', etiqueta: 'Dirección' }) %>
+<%- include('../../partials/campo', { nombre: 'estado', etiqueta: 'Estado', tipo: 'select', obligatorio: true, opciones: [['activa', 'Activa'], ['inactiva', 'Inactiva']] }) %>
+<%- include('../../partials/form-fin', { seccion: 'empresas', entidad: 'empresa' }) %>
+
+<%- include('../../partials/fin') %>

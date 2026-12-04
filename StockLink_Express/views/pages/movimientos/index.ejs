@@ -1,0 +1,59 @@
+<%- include('../../partials/inicio', { titulo: 'Movimientos', seccion: 'movimientos', boton: 'Nuevo movimiento' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de movimientos</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'movimientos', placeholder: 'Buscar por producto, documento o usuario', selects: [{ nombre: 'tipo', etiqueta: 'Filtrar por tipo', todos: 'Todos los tipos', opciones: [['entrada', 'Entrada'], ['salida', 'Salida'], ['traspaso', 'Traspaso']] }, { nombre: 'almacen', etiqueta: 'Filtrar por almacén', todos: 'Todos los almacenes', opciones: almacenes.map((a) => [a.id, a.nombre]) }] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Fecha</th>
+          <th class="tabla-datos__encabezado" scope="col">Producto</th>
+          <th class="tabla-datos__encabezado" scope="col">Almacén</th>
+          <th class="tabla-datos__encabezado" scope="col">Tipo</th>
+          <th class="tabla-datos__encabezado" scope="col">Cantidad</th>
+          <th class="tabla-datos__encabezado" scope="col">Usuario</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= formato.fecha(f.fecha) %></td>
+            <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.producto.nombre %></span> <span class="tabla-datos__referencia"><%= f.motivo %></span></td>
+            <td class="tabla-datos__celda"><%= f.nombreAlmacen %><% if (f.nombreDestino) { %> → <%= f.nombreDestino %><% } %></td>
+            <td class="tabla-datos__celda"><%- include('../../partials/tipo-movimiento', { tipo: f.tipo }) %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= { entrada: '+ ', salida: '− ', traspaso: '' }[f.tipo] %><%= f.cantidad %> uds.</td>
+            <td class="tabla-datos__celda"><%= f.usuario %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'movimientos', id: f.id, nombre: f.producto.nombre + ' del ' + formato.fecha(f.fecha) }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="7">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'movimientos', entidad: 'movimiento', titulo: 'Nuevo movimiento' }) %>
+<%- include('../../partials/campo', { nombre: 'tipo', etiqueta: 'Tipo de movimiento', tipo: 'select', obligatorio: true, opciones: [['entrada', 'Entrada'], ['salida', 'Salida'], ['traspaso', 'Traspaso']] }) %>
+<%- include('../../partials/campo', { nombre: 'fecha', etiqueta: 'Fecha', tipo: 'date', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'productoId', etiqueta: 'Producto', tipo: 'select', obligatorio: true, opciones: productos.map((p) => [p.id, p.nombre + ' (' + p.referencia + ')']) }) %>
+<%- include('../../partials/campo', { nombre: 'almacenId', etiqueta: 'Almacén', tipo: 'select', obligatorio: true, opciones: almacenes.map((a) => [a.id, a.nombre]) }) %>
+<%- include('../../partials/campo', { nombre: 'destinoId', etiqueta: 'Almacén de destino', tipo: 'select', opciones: almacenes.map((a) => [a.id, a.nombre]), ayuda: 'Solo para traspasos.' }) %>
+<%- include('../../partials/campo', { nombre: 'cantidad', etiqueta: 'Cantidad (uds.)', tipo: 'number', obligatorio: true, atributos: 'min="1" step="1"' }) %>
+<%- include('../../partials/campo', { nombre: 'documento', etiqueta: 'Documento', ayuda: 'Número de pedido o albarán.' }) %>
+<%- include('../../partials/campo', { nombre: 'motivo', etiqueta: 'Motivo', tipo: 'textarea', completo: true }) %>
+<%- include('../../partials/form-fin', { seccion: 'movimientos', entidad: 'movimiento' }) %>
+
+<%- include('../../partials/fin') %>

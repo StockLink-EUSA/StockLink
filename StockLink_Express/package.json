@@ -1,0 +1,27 @@
+{
+  "name": "stocklink",
+  "version": "2.0.0",
+  "description": "Gestión de stock e inventario multiempresa (Node, Express y EJS)",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "css": "sass --no-source-map scss/main.scss public/css/main.css && sass --no-source-map scss/light.scss public/css/light.css",
+    "css:watch": "sass --watch --no-source-map scss/main.scss:public/css/main.css scss/light.scss:public/css/light.css",
+    "datos:reiniciar": "node src/data/reiniciar.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^5.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

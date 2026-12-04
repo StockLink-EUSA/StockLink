@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:?Define SESSION_SECRET en el archivo .env}
+    volumes:
+      - datos:/app/data
+    restart: unless-stopped
+volumes:
+  datos:

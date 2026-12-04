@@ -1,0 +1,9 @@
+<%- include('../partials/head', { titulo: 'Error ' + estado, descripcion: 'Error en StockLink.' }) %>
+<body>
+  <main class="error">
+    <h1><%= estado %></h1>
+    <p><%= mensaje %></p>
+    <a class="boton boton--principal" href="/panel">Volver al panel</a>
+  </main>
+</body>
+</html>

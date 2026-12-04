@@ -1,0 +1,48 @@
+<%- include('../../partials/inicio', { titulo: 'Categorías', seccion: 'categorias', boton: 'Nueva categoría' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de categorías</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'categorias', placeholder: 'Buscar por nombre', selects: [] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Categoría</th>
+          <th class="tabla-datos__encabezado" scope="col">Descripción</th>
+          <th class="tabla-datos__encabezado" scope="col">Productos</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.nombre %></span> <span class="tabla-datos__referencia"><%= f.slug %></span></td>
+            <td class="tabla-datos__celda"><%= f.descripcion %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.numProductos %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'categorias', id: f.id, nombre: f.nombre }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="4">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'categorias', entidad: 'categoría', titulo: 'Nueva categoría' }) %>
+<%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'slug', etiqueta: 'Identificador', ayuda: 'Texto corto sin espacios ni tildes. Si lo dejas vacío se genera solo.' }) %>
+<%- include('../../partials/campo', { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', completo: true }) %>
+<%- include('../../partials/form-fin', { seccion: 'categorias', entidad: 'categoría' }) %>
+
+<%- include('../../partials/fin') %>

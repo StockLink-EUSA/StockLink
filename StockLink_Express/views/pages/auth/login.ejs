@@ -1,0 +1,29 @@
+<%- include('../../partials/acceso-inicio', { titulo: 'Iniciar sesión', descripcion: 'Accede a tu panel de control de StockLink.', pagina: 'login' }) %>
+      <form class="acceso__formulario" action="/login" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="acceso__cabecera">
+          <h1 class="acceso__encabezado">Iniciar sesión</h1>
+          <p class="acceso__subtitulo">Accede a tu panel de control</p>
+        </div>
+        <% if (errores.general) { %><p class="aviso aviso--error" role="alert"><%= errores.general %></p><% } %>
+        <div class="acceso__campos">
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="email">Email</label>
+            </div>
+            <input class="campo__entrada" id="email" name="email" type="email" placeholder="tu@empresa.es" autocomplete="email" required value="<%= valores.email || '' %>">
+            <% if (errores.email) { %><p class="campo__error"><%= errores.email %></p><% } %>
+          </div>
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="password">Contraseña</label>
+              <button class="campo__alternar" type="button" data-toggle-password="password" aria-controls="password">Mostrar</button>
+            </div>
+            <input class="campo__entrada" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <% if (errores.password) { %><p class="campo__error"><%= errores.password %></p><% } %>
+          </div>
+        </div>
+        <button class="boton boton--principal boton--bloque" type="submit">Entrar</button>
+        <p class="acceso__pie">¿No tienes cuenta? <a class="acceso__enlace" href="/registro">Crear cuenta</a></p>
+      </form>
+<%- include('../../partials/acceso-fin') %>

@@ -1,0 +1,26 @@
+<%
+// Parámetros: nombre, etiqueta, valores, errores y opcionalmente tipo, obligatorio, atributos, ayuda, completo, opciones
+const tipo = locals.tipo || 'text';
+const valor = valores[nombre] ?? '';
+const error = errores[nombre];
+const comun = `class="campo__entrada${tipo === 'textarea' ? ' campo__entrada--multilinea' : ''}" id="${nombre}" name="${nombre}"${locals.obligatorio ? ' required' : ''}${error ? ` aria-invalid="true" aria-describedby="${nombre}-error"` : ''} ${locals.atributos || ''}`;
+%>
+<div class="campo formulario__campo <%= locals.completo ? 'formulario__campo--completo' : '' %>">
+  <div class="campo__cabecera">
+    <label class="campo__etiqueta" for="<%= nombre %>"><%= etiqueta %><%= locals.obligatorio ? ' *' : '' %></label>
+  </div>
+  <% if (tipo === 'select') { %>
+    <select <%- comun %>>
+      <option value="">Selecciona una opción</option>
+      <% for (const [v, texto] of opciones) { %>
+        <option value="<%= v %>" <%= String(v) === String(valor) ? 'selected' : '' %>><%= texto %></option>
+      <% } %>
+    </select>
+  <% } else if (tipo === 'textarea') { %>
+    <textarea <%- comun %> rows="4"><%= valor %></textarea>
+  <% } else { %>
+    <input <%- comun %> type="<%= tipo %>" value="<%= valor %>">
+  <% } %>
+  <% if (error) { %><p class="campo__error" id="<%= nombre %>-error"><%= error %></p><% } %>
+  <% if (locals.ayuda) { %><p class="campo__ayuda"><%= locals.ayuda %></p><% } %>
+</div>

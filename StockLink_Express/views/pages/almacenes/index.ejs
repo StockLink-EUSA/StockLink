@@ -1,0 +1,55 @@
+<%- include('../../partials/inicio', { titulo: 'Almacenes', seccion: 'almacenes', boton: 'Nuevo almacén' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de almacenes</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'almacenes', placeholder: 'Buscar por nombre, ciudad o empresa', selects: [{ nombre: 'empresa', etiqueta: 'Filtrar por empresa', todos: 'Todas las empresas', opciones: empresas.map((e) => [e.id, e.razonSocial]) }] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Almacén</th>
+          <th class="tabla-datos__encabezado" scope="col">Empresa</th>
+          <th class="tabla-datos__encabezado" scope="col">Capacidad</th>
+          <th class="tabla-datos__encabezado" scope="col">Ocupación</th>
+          <th class="tabla-datos__encabezado" scope="col">Estado</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.nombre %></span> <span class="tabla-datos__referencia"><%= f.ciudad %></span></td>
+            <td class="tabla-datos__celda"><%= f.empresa %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.capacidad %> uds.</td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.ocupadas %> (<%= f.porcentaje %>%)</td>
+            <td class="tabla-datos__celda"><%- include('../../partials/estado-almacen', { estado: f.estado }) %></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'almacenes', id: f.id, nombre: f.nombre }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="6">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'almacenes', entidad: 'almacén', titulo: 'Nuevo almacén' }) %>
+<%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'empresaId', etiqueta: 'Empresa', tipo: 'select', obligatorio: true, opciones: empresas.map((e) => [e.id, e.razonSocial]) }) %>
+<%- include('../../partials/campo', { nombre: 'direccion', etiqueta: 'Dirección' }) %>
+<%- include('../../partials/campo', { nombre: 'ciudad', etiqueta: 'Ciudad y provincia', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'capacidad', etiqueta: 'Capacidad máxima (uds.)', tipo: 'number', obligatorio: true, atributos: 'min="1" step="1"' }) %>
+<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría principal', tipo: 'select', opciones: categorias.map((c) => [c.id, c.nombre]) }) %>
+<%- include('../../partials/form-fin', { seccion: 'almacenes', entidad: 'almacén' }) %>
+
+<%- include('../../partials/fin') %>

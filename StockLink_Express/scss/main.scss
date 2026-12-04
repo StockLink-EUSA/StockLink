@@ -1,0 +1,28 @@
+// =============================================================
+// main.scss
+// Archivo principal: solo importa los demás. Compila a css/main.css
+//
+// Cada línea @use carga un archivo parcial (los que empiezan por _).
+// Se escribe sin el guion bajo ni la extensión.
+// =============================================================
+
+// 1. Base y utilidades
+@use "base";
+@use "utilidades";
+
+// 2. Estructura de las páginas
+@use "acceso";
+@use "aplicacion";
+@use "estructura";
+
+// 3. Componentes
+@use "navegacion";
+@use "formularios";
+@use "tarjetas";
+@use "datos";
+@use "listados";
+@use "animaciones";
+
+// 4. Animaciones: desactivadas porque css/main.css no las incluye.
+// Para recuperarlas, descomentar la línea siguiente y recompilar.
+// @use "animaciones";

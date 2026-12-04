@@ -1,0 +1,63 @@
+<%
+const enlaces = [
+  ['panel', 'Panel de control'], ['productos', 'Productos'], ['categorias', 'Categorías'],
+  ['almacenes', 'Almacenes'], ['movimientos', 'Movimientos'], ['empresas', 'Empresas'],
+];
+%>
+<header class="aplicacion__barra-lateral">
+  <div class="logo">
+    <img class="logo__icono" src="/svg/logo.svg" alt="" aria-hidden="true">
+    <span class="logo__nombre">StockLink</span>
+  </div>
+
+  <nav class="navegacion" aria-label="Navegación principal">
+    <div class="navegacion__grupo">
+      <h2 class="navegacion__titulo">Empresa</h2>
+      <!-- Cambiar de empresa modifica la sesión, por eso es un formulario POST -->
+      <form method="post" action="/empresa-activa">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="volver" value="/<%= seccion %>">
+        <ul class="navegacion__lista">
+          <li>
+            <button class="navegacion__enlace navegacion__boton <%= empresaActiva ? '' : 'navegacion__enlace--activo' %>" name="empresaId" value="" aria-pressed="<%= !empresaActiva %>">
+              <%- include('icono', { nombre: 'todas' }) %> Todas las empresas
+            </button>
+          </li>
+          <% for (const e of empresasMenu) { const activa = empresaActiva?.id === e.id; %>
+            <li>
+              <button class="navegacion__enlace navegacion__boton <%= activa ? 'navegacion__enlace--activo' : '' %>" name="empresaId" value="<%= e.id %>" aria-pressed="<%= activa %>">
+                <span class="navegacion__punto" aria-hidden="true"></span> <%= e.razonSocial %>
+              </button>
+            </li>
+          <% } %>
+        </ul>
+      </form>
+    </div>
+
+    <div class="navegacion__grupo">
+      <h2 class="navegacion__titulo">Navegación</h2>
+      <ul class="navegacion__lista">
+        <% for (const [id, texto] of enlaces) { %>
+          <li>
+            <a class="navegacion__enlace <%= seccion === id ? 'navegacion__enlace--activo' : '' %>" href="/<%= id %>" <%- seccion === id ? 'aria-current="page"' : '' %>>
+              <%- include('icono', { nombre: id }) %> <%= texto %>
+              <% if (id === 'panel' && totalAlertas) { %>
+                <span class="etiqueta etiqueta--contador navegacion__contador" title="Alertas de stock"><%= totalAlertas %></span>
+              <% } %>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="usuario">
+    <span class="usuario__avatar" aria-hidden="true"><%= usuario.nombre.charAt(0).toUpperCase() %></span>
+    <span class="usuario__nombre"><%= usuario.nombre %></span>
+    <button class="boton boton--fantasma boton--pequeno usuario__accion" type="button" data-theme-toggle aria-label="Cambiar tema">Tema</button>
+    <form method="post" action="/logout">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="boton boton--fantasma boton--pequeno" type="submit">Salir</button>
+    </form>
+  </div>
+</header>

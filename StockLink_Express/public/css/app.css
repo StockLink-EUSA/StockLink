@@ -1,0 +1,26 @@
+/* Estilos añadidos para la versión con servidor. El diseño base está en scss/. */
+.aviso { padding: 0.75rem 1rem; margin-bottom: 1rem; border: 1px solid; border-radius: 8px; }
+.aviso--correcto { color: var(--sl-success); border-color: var(--sl-success); }
+.aviso--error { color: var(--sl-danger); border-color: var(--sl-danger); }
+
+.campo__error { margin: 4px 0 0; font-size: 0.8rem; color: var(--sl-danger); }
+[aria-invalid="true"] { border-color: var(--sl-danger); }
+
+/* Las empresas del menú son botones con aspecto de enlace */
+.navegacion__boton { width: 100%; border: 0; font-family: inherit; text-align: left; cursor: pointer; }
+.navegacion__boton:not(.navegacion__enlace--activo) { background: transparent; }
+
+.usuario { flex-wrap: wrap; }
+
+.producto { display: flex; align-items: center; gap: 0.75rem; }
+.producto__miniatura { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; overflow: hidden; border: 1px solid var(--sl-border); border-radius: 6px; background: var(--sl-bg-input); }
+.producto__miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.producto__miniatura--vacia { color: var(--sl-text-muted); font-weight: 600; }
+
+.saltar { position: absolute; left: -999rem; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 10; padding: 0.5rem 1rem; background: var(--sl-primary); color: var(--sl-on-primary); }
+
+.error { max-width: 32rem; margin: 20vh auto; padding: 0 1rem; text-align: center; }
+
+/* El logo es blanco: se oscurece en el tema claro */
+:root[data-theme="light"] img.logo__icono { filter: invert(1); }

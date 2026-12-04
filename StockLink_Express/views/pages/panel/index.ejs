@@ -1,0 +1,106 @@
+<%- include('../../partials/inicio', { titulo: 'Panel de control', seccion: 'panel' }) %>
+
+<section class="aplicacion__estadisticas" aria-label="Resumen del inventario">
+  <article class="tarjeta-estadistica">
+    <h2 class="tarjeta-estadistica__etiqueta">Referencias activas</h2>
+    <p class="tarjeta-estadistica__valor"><%= resumen.referencias %></p>
+    <p class="tarjeta-estadistica__ayuda">Productos únicos</p>
+  </article>
+  <article class="tarjeta-estadistica tarjeta-estadistica--correcta">
+    <h2 class="tarjeta-estadistica__etiqueta">Unidades totales</h2>
+    <p class="tarjeta-estadistica__valor"><%= resumen.unidades %> uds.</p>
+    <p class="tarjeta-estadistica__ayuda">En todos los almacenes</p>
+  </article>
+  <article class="tarjeta-estadistica tarjeta-estadistica--advertencia">
+    <h2 class="tarjeta-estadistica__etiqueta">Valor en stock</h2>
+    <p class="tarjeta-estadistica__valor"><%= formato.euros(resumen.valor) %></p>
+    <p class="tarjeta-estadistica__ayuda">A precio de coste</p>
+  </article>
+  <article class="tarjeta-estadistica tarjeta-estadistica--peligro">
+    <h2 class="tarjeta-estadistica__etiqueta">Alertas críticas</h2>
+    <p class="tarjeta-estadistica__valor"><%= resumen.criticas %></p>
+    <p class="tarjeta-estadistica__ayuda">Muy por debajo del mínimo</p>
+  </article>
+</section>
+
+<div class="aplicacion__cuadricula">
+  <section class="panel" aria-labelledby="titulo-alertas">
+    <header class="panel__cabecera">
+      <h2 class="panel__titulo" id="titulo-alertas">Alertas de stock</h2>
+      <span class="panel__informacion"><%= alertas.length %> elementos</span>
+    </header>
+    <div class="tabla-contenedor">
+      <table class="tabla-datos">
+        <thead>
+          <tr>
+            <th class="tabla-datos__encabezado" scope="col">Producto</th>
+            <th class="tabla-datos__encabezado" scope="col">Almacén</th>
+            <th class="tabla-datos__encabezado" scope="col">Stock / mínimo</th>
+            <th class="tabla-datos__encabezado" scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const p of alertas) { %>
+            <tr class="tabla-datos__fila">
+              <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= p.nombre %></span> <span class="tabla-datos__referencia"><%= p.referencia %></span></td>
+              <td class="tabla-datos__celda"><%= p.almacenes %></td>
+              <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= p.stock %> / <%= p.stockMinimo %> uds.</td>
+              <td class="tabla-datos__celda"><%- include('../../partials/estado-stock', { estado: p.estado }) %></td>
+            </tr>
+          <% } %>
+          <% if (!alertas.length) { %><tr><td class="tabla-datos__celda" colspan="4">Todo el stock está en orden.</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-movimientos">
+    <header class="panel__cabecera">
+      <h2 class="panel__titulo" id="titulo-movimientos">Últimos movimientos</h2>
+      <a class="panel__informacion" href="/movimientos">Ver todos</a>
+    </header>
+    <ul class="movimientos">
+      <% for (const mov of ultimos) { %>
+        <li class="movimiento movimiento--<%= mov.tipo %>">
+          <div class="movimiento__contenido">
+            <p class="movimiento__nombre"><%= mov.producto.nombre %></p>
+            <p class="movimiento__detalle"><%= formato.fecha(mov.fecha) %> · <%= mov.nombreAlmacen %><% if (mov.nombreDestino) { %> → <%= mov.nombreDestino %><% } %><% if (mov.motivo) { %> · <%= mov.motivo %><% } %></p>
+          </div>
+          <div class="movimiento__datos">
+            <span class="movimiento__tipo"><%= { entrada: '+ Entrada', salida: '− Salida', traspaso: '⇄ Traspaso' }[mov.tipo] %></span>
+            <span class="movimiento__cantidad"><%= mov.cantidad %> uds.</span>
+          </div>
+        </li>
+      <% } %>
+      <% if (!ultimos.length) { %><li class="movimiento">Aún no hay movimientos.</li><% } %>
+    </ul>
+  </section>
+</div>
+
+<section class="panel" aria-labelledby="titulo-capacidad">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-capacidad">Capacidad por almacén</h2>
+  </header>
+  <div class="panel__contenido">
+    <div class="aplicacion__almacenes">
+      <% for (const a of almacenes) { %>
+        <article class="almacen <%= a.estado === 'completo' ? 'almacen--completo' : '' %>" style="--ocupacion-almacen: <%= Math.min(a.porcentaje, 100) %>%">
+          <div class="almacen__cabecera">
+            <div>
+              <h3 class="almacen__nombre"><%= a.nombre %></h3>
+              <p class="almacen__ubicacion"><%= a.ciudad %></p>
+            </div>
+            <% if (a.categoria) { %><span class="almacen__categoria"><%= a.categoria %></span><% } %>
+          </div>
+          <div class="almacen__medidor" role="progressbar" aria-valuenow="<%= a.porcentaje %>" aria-valuemin="0" aria-valuemax="100" aria-label="Ocupación de <%= a.nombre %>">
+            <span class="almacen__barra"></span>
+          </div>
+          <p class="almacen__resumen"><span><%= a.ocupadas %> / <%= a.capacidad %> uds.</span><span><%= a.porcentaje %>%</span></p>
+        </article>
+      <% } %>
+      <% if (!almacenes.length) { %><p>Todavía no hay almacenes. <a href="/almacenes#formulario">Crea el primero</a>.</p><% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../../partials/fin') %>

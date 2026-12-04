@@ -1,0 +1,51 @@
+<%- include('../../partials/acceso-inicio', { titulo: 'Crear cuenta', descripcion: 'Crea tu cuenta de StockLink y empieza a gestionar tu inventario.', pagina: 'registro' }) %>
+      <form class="acceso__formulario" action="/registro" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="acceso__cabecera">
+          <h1 class="acceso__encabezado">Crear cuenta</h1>
+          <p class="acceso__subtitulo">Empieza a gestionar tu inventario</p>
+        </div>
+        <% if (errores.general) { %><p class="aviso aviso--error" role="alert"><%= errores.general %></p><% } %>
+        <div class="acceso__campos">
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="nombre">Nombre completo</label>
+            </div>
+            <input class="campo__entrada" id="nombre" name="nombre" type="text" placeholder="Nombre y apellidos" autocomplete="name" required value="<%= valores.nombre || '' %>">
+            <% if (errores.nombre) { %><p class="campo__error"><%= errores.nombre %></p><% } %>
+          </div>
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="email">Email</label>
+            </div>
+            <input class="campo__entrada" id="email" name="email" type="email" placeholder="tu@empresa.es" autocomplete="email" required value="<%= valores.email || '' %>">
+            <% if (errores.email) { %><p class="campo__error"><%= errores.email %></p><% } %>
+          </div>
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="empresa">Nombre de la empresa</label>
+            </div>
+            <input class="campo__entrada" id="empresa" name="empresa" type="text" placeholder="Nombre de la empresa" autocomplete="organization" required value="<%= valores.empresa || '' %>">
+            <% if (errores.empresa) { %><p class="campo__error"><%= errores.empresa %></p><% } %>
+          </div>
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="contrasena">Contraseña</label>
+              <button class="campo__alternar" type="button" data-toggle-password="contrasena" aria-controls="contrasena">Mostrar</button>
+            </div>
+            <input class="campo__entrada" id="contrasena" name="contrasena" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required>
+            <% if (errores.contrasena) { %><p class="campo__error"><%= errores.contrasena %></p><% } %>
+          </div>
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="confirmar-contrasena">Confirmar contraseña</label>
+              <button class="campo__alternar" type="button" data-toggle-password="confirmar-contrasena" aria-controls="confirmar-contrasena">Mostrar</button>
+            </div>
+            <input class="campo__entrada" id="confirmar-contrasena" name="confirmarContrasena" type="password" placeholder="Repite la contraseña" autocomplete="new-password" minlength="8" required>
+            <% if (errores.confirmarContrasena) { %><p class="campo__error"><%= errores.confirmarContrasena %></p><% } %>
+          </div>
+        </div>
+        <button class="boton boton--principal boton--bloque" type="submit">Crear cuenta</button>
+        <p class="acceso__pie">¿Ya tienes cuenta? <a class="acceso__enlace" href="/login">Iniciar sesión</a></p>
+      </form>
+<%- include('../../partials/acceso-fin') %>

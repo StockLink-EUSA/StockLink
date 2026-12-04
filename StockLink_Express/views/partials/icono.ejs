@@ -1,0 +1,12 @@
+<%
+const trazos = {
+  panel: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  productos: '<path d="M12 3l9 5v8l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v8"/>',
+  categorias: '<path d="M3 4a1 1 0 011-1h7l10 10-8 8L3 11V4z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  almacenes: '<path d="M3 21V9l9-6 9 6v12M7 21v-9h10v9M7 16h10"/>',
+  movimientos: '<path d="M4 8h15m-4-4l4 4-4 4M20 16H5m4-4l-4 4 4 4"/>',
+  empresas: '<path d="M5 21V4a1 1 0 011-1h8a1 1 0 011 1v17M15 9h3a1 1 0 011 1v11M3 21h18M8 7h4M8 11h4M8 15h4"/>',
+  todas: '<path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+};
+%>
+<svg class="navegacion__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%- trazos[nombre] %></svg>

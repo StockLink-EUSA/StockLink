@@ -1,0 +1,18 @@
+<form class="barra-herramientas" action="/<%= seccion %>" method="get" role="search">
+  <div class="barra-herramientas__buscador">
+    <label class="u-solo-lectores" for="buscar">Buscar <%= seccion %></label>
+    <input class="campo__entrada" id="buscar" name="q" type="search" value="<%= filtros.q %>" placeholder="<%= placeholder %>">
+  </div>
+  <% for (const s of locals.selects || []) { %>
+    <div class="barra-herramientas__filtro">
+      <label class="u-solo-lectores" for="filtro-<%= s.nombre %>"><%= s.etiqueta %></label>
+      <select class="campo__entrada" id="filtro-<%= s.nombre %>" name="<%= s.nombre %>">
+        <option value=""><%= s.todos %></option>
+        <% for (const [v, texto] of s.opciones) { %>
+          <option value="<%= v %>" <%= String(v) === filtros[s.nombre] ? 'selected' : '' %>><%= texto %></option>
+        <% } %>
+      </select>
+    </div>
+  <% } %>
+  <button class="boton boton--fantasma" type="submit">Filtrar</button>
+</form>

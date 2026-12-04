@@ -1,0 +1,57 @@
+const m = require('../models');
+const inventario = require('../models/inventario');
+
+module.exports = {
+  nombre: 'productos',
+  modelo: m.productos,
+  filtros: ['categoria', 'estado'],
+  campoFiltro: { categoria: 'categoriaId' },
+
+  filas(req) {
+    const ex = inventario.calcularExistencias();
+    return m.productos.todos()
+      .filter(req.enAmbito)
+      .map((p) => {
+        const stock = inventario.stockProducto(p.id, ex);
+        return {
+          ...p,
+          categoria: m.categorias.buscar(p.categoriaId).nombre,
+          stock,
+          estado: inventario.estadoStock(stock, p.stockMinimo),
+        };
+      });
+  },
+  textoBusqueda: (p) => `${p.nombre} ${p.referencia}`,
+  esVisible: (r, req) => req.esMio(r),
+  opciones: (req) => ({ empresas: req.misEmpresas, categorias: m.categorias.todos() }),
+  valoresNuevos: (req) => ({ empresaId: req.empresaActiva?.id }),
+
+  validar(v, { req, registro }) {
+    v.texto('nombre', { obligatorio: true, max: 80 });
+    const referencia = v.texto('referencia', { obligatorio: true, max: 20 }).toUpperCase();
+    v.valores.referencia = referencia;
+    v.referencia('categoriaId', m.categorias, { obligatorio: true });
+    const empresa = v.referencia('empresaId', m.empresas, {
+      obligatorio: true,
+      permitido: (e) => req.misEmpresas.includes(e),
+    });
+    if (empresa && m.productos.todos().some((p) => p.empresaId === empresa.id && p.referencia === referencia && p.id !== registro?.id)) {
+      v.error('referencia', 'Esa referencia ya existe en la empresa.');
+    }
+    v.numero('precioCoste', { obligatorio: true });
+    v.numero('precioVenta');
+    v.numero('stockMinimo', { obligatorio: true, entero: true });
+    v.texto('descripcion', { max: 500 });
+    if (registro && empresa && empresa.id !== registro.empresaId && enUso(registro.id)) {
+      v.error('empresaId', 'No se puede cambiar: el producto tiene stock o movimientos.');
+    }
+  },
+  alCrear: () => ({ imagen: '', imagenAlt: '' }),
+
+  impedimentoBorrado: (p) => (enUso(p.id) ? `No se puede eliminar ${p.nombre}: tiene stock o movimientos.` : null),
+};
+
+function enUso(id) {
+  return m.existenciasIniciales.todos().some((e) => e.productoId === id)
+    || m.movimientos.todos().some((mov) => mov.productoId === id);
+}
