@@ -82,6 +82,8 @@
   background: var(--sl-bg-elevated);
   border: 1px solid var(--sl-border);
   border-radius: $radio-grande;
+  // Permite que el panel encoja en pantallas estrechas (reflow, WCAG 1.4.10)
+  min-width: 0;
 
   &__cabecera {
     @include flex-fila($justificar: space-between);

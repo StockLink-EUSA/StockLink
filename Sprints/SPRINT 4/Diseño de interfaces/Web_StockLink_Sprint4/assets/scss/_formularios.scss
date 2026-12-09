@@ -130,9 +130,13 @@
     }
 
     &:focus {
-      outline: none;
       border-color: var(--sl-primary);
       box-shadow: 0 0 0 3px var(--sl-primary-soft);
+    }
+
+    // Contorno visible al navegar con teclado (WCAG 2.4.7)
+    &:focus-visible {
+      @include foco;
     }
 
     &:user-invalid {
