@@ -1,4 +1,4 @@
-## Tareas 7, 8 y 9 · Optimización y externalización de SVG
+## Optimización y externalización de SVG
 
 Páginas revisadas: Login, Registro, Dashboard, Productos, Categorías, Almacenes, Movimientos y Empresas.
 
