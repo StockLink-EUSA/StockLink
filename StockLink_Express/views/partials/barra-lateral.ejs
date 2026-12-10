@@ -10,7 +10,9 @@ const enlaces = [
     <span class="logo__nombre">StockLink</span>
   </div>
 
-  <nav class="navegacion" aria-label="Navegación principal">
+  <button class="boton boton--fantasma boton--pequeno menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal menu-usuario">Menú</button>
+
+  <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
     <div class="navegacion__grupo">
       <h2 class="navegacion__titulo">Empresa</h2>
       <!-- Cambiar de empresa modifica la sesión, por eso es un formulario POST -->
@@ -35,7 +37,7 @@ const enlaces = [
     </div>
 
     <div class="navegacion__grupo">
-      <h2 class="navegacion__titulo">Navegación</h2>
+      <h2 class="navegacion__titulo">Secciones</h2>
       <ul class="navegacion__lista">
         <% for (const [id, texto] of enlaces) { %>
           <li>
@@ -51,7 +53,7 @@ const enlaces = [
     </div>
   </nav>
 
-  <div class="usuario">
+  <div class="usuario" id="menu-usuario">
     <span class="usuario__avatar" aria-hidden="true"><%= usuario.nombre.charAt(0).toUpperCase() %></span>
     <span class="usuario__nombre"><%= usuario.nombre %></span>
     <button class="boton boton--fantasma boton--pequeno usuario__accion" type="button" data-theme-toggle aria-label="Cambiar tema">Tema</button>

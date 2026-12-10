@@ -9,10 +9,13 @@
   display: grid;
   min-height: 100vh;
   grid-template-columns: 1fr;
+  // En móvil la barra ocupa solo lo que necesita y el contenido el resto
+  grid-template-rows: auto 1fr;
 
   // Desde tablet, la barra lateral va a la izquierda
   @include desde($ancho-tablet) {
     grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
   &__barra-lateral {
@@ -25,6 +28,8 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      // Desplazamiento propio: "Tema" y "Salir" siguen accesibles en ventanas bajas
+      overflow-y: auto;
       border-right: 1px solid var(--sl-border);
       border-bottom: 0;
     }
