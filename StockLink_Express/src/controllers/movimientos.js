@@ -29,11 +29,15 @@ module.exports = {
   },
   textoBusqueda: (f) => `${f.producto.nombre} ${f.producto.referencia} ${f.motivo} ${f.documento} ${f.usuario}`,
   // El origen debe ser un almacén propio; el destino puede ser cualquiera de la empresa
-  opciones: (req) => ({
-    productos: m.productos.todos().filter(req.enAmbito),
-    almacenes: req.misAlmacenes.filter(req.enAmbito),
-    destinos: m.almacenes.todos().filter(req.enAmbito),
-  }),
+  // Las empresas inactivas no admiten movimientos: no se ofrecen sus productos ni almacenes
+  opciones: (req) => {
+    const admite = (r) => req.enAmbito(r) && !inactiva(r.empresaId);
+    return {
+      productos: m.productos.todos().filter(admite),
+      almacenes: req.misAlmacenes.filter(admite),
+      destinos: m.almacenes.todos().filter(admite),
+    };
+  },
   esVisible: (mov, req) => visible(mov, req),
   esModificable: (mov, req) => modificable(mov, req),
   valoresNuevos: () => ({ fecha: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }) }),
@@ -56,6 +60,7 @@ module.exports = {
     v.texto('documento', { max: 40 });
     v.texto('motivo', { max: 300 });
 
+    if (producto && inactiva(producto.empresaId)) v.error('productoId', 'La empresa está inactiva: no admite movimientos.');
     if (producto && origen && origen.empresaId !== producto.empresaId) v.error('almacenId', 'El almacén no es de la empresa del producto.');
     if (producto && destino && destino.empresaId !== producto.empresaId) v.error('destinoId', 'El almacén no es de la empresa del producto.');
     if (!v.valido()) return;
@@ -83,7 +88,12 @@ function visible(mov, req) {
   return [mov.almacenId, mov.destinoId].some((id) => id && req.esMiAlmacen({ id }));
 }
 
-// Solo se corrigen los que parten de mis almacenes
+// Solo se corrigen los que parten de mis almacenes y son de una empresa activa
 function modificable(mov, req) {
-  return req.puede('movimientos.editar') && req.esMiAlmacen({ id: mov.almacenId });
+  return req.puede('movimientos.editar') && req.esMiAlmacen({ id: mov.almacenId })
+    && !inactiva(m.productos.buscar(mov.productoId).empresaId);
+}
+
+function inactiva(empresaId) {
+  return m.empresas.buscar(empresaId).estado === 'inactiva';
 }

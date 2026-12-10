@@ -18,7 +18,7 @@ module.exports = {
 
   filas: (req) => m.usuarios.todos()
     .filter((u) => gestionable(u, req))
-    .map(({ hash, ...u }) => ({
+    .map(({ hash, recuperacion, ...u }) => ({
       ...u,
       almacenes: (u.almacenIds || []).map((id) => m.almacenes.buscar(id)?.nombre).filter(Boolean).join(', '),
     })),
@@ -49,6 +49,7 @@ module.exports = {
     else if (contrasena && contrasena.length < 8) v.error('contrasena', 'Mínimo 8 caracteres.');
     else if (Buffer.byteLength(contrasena) > 72) v.error('contrasena', 'La contraseña es demasiado larga.');
     else if (contrasena && v.valido()) v.valores.hash = bcrypt.hashSync(contrasena, 10);
+    if (v.valores.hash || (registro && email !== registro.email)) v.valores.recuperacion = null;
   },
 };
 

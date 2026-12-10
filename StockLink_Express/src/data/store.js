@@ -46,6 +46,8 @@ function cargar() {
 }
 
 function reiniciar() {
+  // Las imágenes subidas pertenecen a los datos que se descartan
+  fs.rmSync(path.join(path.dirname(config.archivoDatos), 'imagenes'), { recursive: true, force: true });
   datos = datosIniciales();
   guardar();
 }

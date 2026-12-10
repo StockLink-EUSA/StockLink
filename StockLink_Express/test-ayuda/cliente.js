@@ -2,12 +2,18 @@
 module.exports = function cliente(base) {
   let cookie = '';
   let token = '';
+  function cuerpo(datos) {
+    if (!datos) return undefined;
+    if (!(datos instanceof FormData)) return new URLSearchParams({ _csrf: token, ...datos });
+    datos.set('_csrf', token);
+    return datos;
+  }
   async function pedir(ruta, datos) {
     const res = await fetch(base() + ruta, {
       method: datos ? 'POST' : 'GET',
       redirect: 'manual',
       headers: { cookie },
-      body: datos ? new URLSearchParams({ _csrf: token, ...datos }) : undefined,
+      body: cuerpo(datos),
     });
     cookie = res.headers.get('set-cookie')?.split(';')[0] ?? cookie;
     const html = await res.text();

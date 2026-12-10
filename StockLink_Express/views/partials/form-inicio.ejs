@@ -5,6 +5,6 @@
   </header>
   <div class="panel__contenido">
     <% if (Object.keys(errores).length) { %><p class="aviso aviso--error" role="alert">Revisa los campos marcados.</p><% } %>
-    <form class="formulario" action="/<%= seccion %><%= registro ? '/' + registro.id : '' %>#formulario" method="post" novalidate>
+    <form class="formulario" action="/<%= seccion %><%= registro ? '/' + registro.id : '' %>#formulario" method="post" novalidate<%- locals.multipart ? ' enctype="multipart/form-data"' : '' %>>
       <input type="hidden" name="_csrf" value="<%= csrf %>">
       <div class="formulario__campos">

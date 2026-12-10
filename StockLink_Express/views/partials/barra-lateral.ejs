@@ -32,7 +32,7 @@ const eligeEmpresa = puede('panel.ver');
           <% for (const e of empresasMenu) { const activa = empresaActiva?.id === e.id; %>
             <li>
               <button class="navegacion__enlace navegacion__boton <%= activa ? 'navegacion__enlace--activo' : '' %>" name="empresaId" value="<%= e.id %>" aria-pressed="<%= activa %>">
-                <span class="navegacion__punto" aria-hidden="true"></span> <%= e.razonSocial %>
+                <span class="navegacion__punto" aria-hidden="true"></span> <%= e.razonSocial %><%= e.estado === 'inactiva' ? ' (inactiva)' : '' %>
               </button>
             </li>
           <% } %>

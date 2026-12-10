@@ -26,6 +26,7 @@ async function guardar(req, res) {
   else if (Buffer.byteLength(nueva) > 72) v.error('contrasena', 'La contraseña es demasiado larga.');
 
   if (!v.valido()) return pintar(req, res, { valores: v.valores, errores: v.errores, estado: 422 });
+  if (nueva || email !== req.usuario.email) v.valores.recuperacion = null;
   if (nueva) v.valores.hash = await bcrypt.hash(nueva, 10);
   m.usuarios.actualizar(req.usuario.id, v.valores);
   req.session.aviso = { texto: 'Cambios guardados.', tipo: 'correcto' };

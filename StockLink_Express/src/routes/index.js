@@ -7,6 +7,7 @@ const auth = require('./auth');
 const panel = require('../controllers/panel');
 const perfil = require('../controllers/perfil');
 const configuracion = require('../controllers/configuracion');
+const imagenProducto = require('../controllers/imagenProducto');
 const { autorizar } = require('../middlewares/permisos');
 
 const router = Router();
@@ -17,6 +18,7 @@ router.use(auth);
 // A partir de aquí hace falta haber iniciado sesión
 const privadas = Router();
 privadas.get('/panel', panel.ver);
+privadas.get('/productos/:id/imagen', autorizar('productos.ver'), imagenProducto);
 privadas.get('/perfil', perfil.ver);
 privadas.post('/perfil', perfil.guardar);
 privadas.get('/configuracion', autorizar('configuracion.editar'), configuracion.ver);

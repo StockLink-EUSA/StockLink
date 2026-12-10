@@ -1,5 +1,6 @@
 const m = require('../models');
 const inventario = require('../models/inventario');
+const imagenes = require('../utils/imagenes');
 
 module.exports = {
   nombre: 'productos',
@@ -16,6 +17,10 @@ module.exports = {
           ...p,
           categoria: m.categorias.buscar(p.categoriaId).nombre,
           stock,
+          // Unidades en cada uno de mis almacenes
+          desglose: req.misAlmacenes
+            .map((a) => ({ nombre: a.nombre, unidades: ex.get(`${p.id}:${a.id}`) || 0 }))
+            .filter((a) => a.unidades > 0),
           estado: inventario.estadoStock(stock, p.stockMinimo),
         };
       });
@@ -44,11 +49,28 @@ module.exports = {
     if (registro && empresa && empresa.id !== registro.empresaId && enUso(registro.id)) {
       v.error('empresaId', 'No se puede cambiar: el producto tiene stock o movimientos.');
     }
+    validarImagen(v, req, registro);
   },
-  alCrear: () => ({ imagen: '', imagenAlt: '' }),
+  alCrear: () => ({ imagenAlt: '' }),
 
   impedimentoBorrado: (p) => (enUso(p.id) ? `No se puede eliminar ${p.nombre}: tiene stock o movimientos.` : null),
+  alEliminar: (p) => imagenes.borrar(p.archivoImagen),
 };
+
+// El archivo solo se escribe si todo el formulario es correcto
+function validarImagen(v, req, registro) {
+  const datos = req.file?.buffer;
+  if (req.errorImagen) v.error('imagenArchivo', req.errorImagen);
+  else if (datos && !imagenes.extension(datos)) v.error('imagenArchivo', 'Usa una imagen JPG, PNG o WebP.');
+  if (!v.valido()) return;
+
+  const quitar = req.body.quitarImagen === 'si';
+  if (!datos && !quitar) return;
+  imagenes.borrar(registro?.archivoImagen);
+  v.valores.archivoImagen = datos ? imagenes.guardar(datos) : '';
+  // Sustituye a la imagen de ejemplo, si la había
+  v.valores.imagen = '';
+}
 
 function enUso(id) {
   return m.existenciasIniciales.todos().some((e) => e.productoId === id)

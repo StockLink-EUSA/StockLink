@@ -23,7 +23,11 @@ function iniciarSesion(req, res, next, usuario, empresaId) {
 }
 
 module.exports = {
-  verLogin: (req, res) => pintar(res, 'login'),
+  verLogin(req, res) {
+    res.locals.aviso = req.session.aviso || null;
+    delete req.session.aviso;
+    pintar(res, 'login');
+  },
   verRegistro: (req, res) => pintar(res, 'registro'),
 
   async entrar(req, res, next) {

@@ -34,7 +34,14 @@
             </td>
             <td class="tabla-datos__celda"><%= f.categoria %></td>
             <% if (puede('precios.ver')) { %><td class="tabla-datos__celda tabla-datos__celda--numerica"><%= formato.euros(f.precioCoste) %></td><% } %>
-            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.stock %> uds.</td>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica">
+              <%= f.stock %> uds.
+              <% if (f.desglose.length) { %>
+                <ul class="desglose" aria-label="Stock por almacén">
+                  <% for (const a of f.desglose) { %><li><%= a.nombre %>: <%= a.unidades %></li><% } %>
+                </ul>
+              <% } %>
+            </td>
             <td class="tabla-datos__celda"><%- include('../../partials/estado-stock', { estado: f.estado }) %></td>
             <td class="tabla-datos__celda tabla-datos__celda--acciones">
               <%- include('../../partials/acciones', { seccion: 'productos', id: f.id, nombre: f.nombre }) %>
@@ -52,7 +59,7 @@
 </section>
 
 <% if (registro || puede('productos.crear')) { %>
-<%- include('../../partials/form-inicio', { seccion: 'productos', entidad: 'producto', titulo: 'Nuevo producto' }) %>
+<%- include('../../partials/form-inicio', { seccion: 'productos', entidad: 'producto', titulo: 'Nuevo producto', multipart: true }) %>
 <%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'referencia', etiqueta: 'Referencia', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría', tipo: 'select', obligatorio: true, opciones: categorias.map((c) => [c.id, c.nombre + (empresas.length > 1 ? ' · ' + empresas.find((e) => e.id === c.empresaId).razonSocial : '')]) }) %>
@@ -61,6 +68,10 @@
 <%- include('../../partials/campo', { nombre: 'precioVenta', etiqueta: 'Precio de venta (€)', tipo: 'number', atributos: 'min="0" step="0.01"' }) %>
 <%- include('../../partials/campo', { nombre: 'stockMinimo', etiqueta: 'Stock mínimo', tipo: 'number', obligatorio: true, atributos: 'min="0" step="1"', ayuda: 'Al llegar a este valor se genera una alerta. El stock se añade registrando una entrada.' }) %>
 <%- include('../../partials/campo', { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', completo: true }) %>
+<%- include('../../partials/campo', { nombre: 'imagenArchivo', etiqueta: 'Imagen', tipo: 'file', valores: {}, completo: true, atributos: 'accept="image/jpeg,image/png,image/webp"', ayuda: 'JPG, PNG o WebP de 2 MB como máximo.' }) %>
+<% if (registro?.archivoImagen) { %>
+  <label class="casillas__opcion"><input type="checkbox" name="quitarImagen" value="si"> Quitar la imagen actual</label>
+<% } %>
 <%- include('../../partials/form-fin', { seccion: 'productos', entidad: 'producto' }) %>
 <% } %>
 

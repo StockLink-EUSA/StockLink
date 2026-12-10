@@ -62,7 +62,9 @@ solo define lo propio: qué se lista, cómo se valida y cuándo se puede borrar.
 | Método y ruta | Acción |
 | --- | --- |
 | `GET/POST /login`, `GET/POST /registro`, `POST /logout` | Acceso |
+| `GET/POST /recuperar`, `GET/POST /restablecer/CODIGO` | Recuperar la contraseña |
 | `GET /panel` | Panel de control |
+| `GET /productos/ID/imagen` | Imagen subida de un producto |
 | `GET/POST /perfil` | Datos y contraseña propios |
 | `GET/POST /configuracion` | Configuración general (administrador) |
 | `POST /empresa-activa` | Cambiar de empresa |
@@ -79,6 +81,7 @@ solo define lo propio: qué se lista, cómo se valida y cuándo se puede borrar.
 - No se permite stock negativo ni superar la capacidad de un almacén.
 - Estado **crítico**: sin stock o menos de la mitad del mínimo. **Bajo**: en el mínimo o por debajo.
 - No se puede borrar un registro que otros estén usando.
+- Una empresa inactiva no admite crear, editar ni borrar movimientos.
 - Cada usuario solo ve los datos de sus empresas. Cada empresa tiene sus categorías.
 
 ## Roles y permisos
@@ -103,4 +106,5 @@ formularios, validación en el servidor y salida escapada en EJS.
 - Sesiones en memoria: se pierden al reiniciar.
 - No hay límite de intentos de acceso.
 - Los usuarios de demostración se crean también en producción: cambia sus contraseñas.
-- No se pueden subir imágenes de productos.
+- Las imágenes subidas no se redimensionan ni se convierten.
+- Para enviar correos reales hay que configurar `SMTP_URL` y `APP_URL`.
