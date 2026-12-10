@@ -1,11 +1,15 @@
 const bcrypt = require('bcryptjs');
 const m = require('../models');
 const validador = require('../utils/validar');
+const configuracion = require('../models/configuracion');
+const { GERENTE } = require('../utils/permisos');
+const { sinPermiso } = require('../middlewares/permisos');
 
 const buscarPorEmail = (email) => m.usuarios.todos().find((u) => u.email === email);
 
 function pintar(res, vista, { valores = {}, errores = {}, estado = 200 } = {}) {
-  res.status(estado).render(`pages/auth/${vista}`, { valores, errores });
+  const { registroAbierto } = configuracion.leer();
+  res.status(estado).render(`pages/auth/${vista}`, { valores, errores, registroAbierto });
 }
 
 // Se crea una sesión nueva al entrar (evita la fijación de sesión)
@@ -31,10 +35,14 @@ module.exports = {
     if (!usuario || !(await bcrypt.compare(password, usuario.hash))) {
       return pintar(res, 'login', { valores: v.valores, errores: { general: 'Email o contraseña incorrectos.' }, estado: 401 });
     }
+    if (usuario.estado === 'inactivo') {
+      return pintar(res, 'login', { valores: v.valores, errores: { general: 'Tu cuenta está desactivada.' }, estado: 401 });
+    }
     iniciarSesion(req, res, next, usuario);
   },
 
   async registrar(req, res, next) {
+    if (!configuracion.leer().registroAbierto) return next(sinPermiso());
     const v = validador(req.body);
     v.texto('nombre', { obligatorio: true, max: 80 });
     const email = v.email('email', { obligatorio: true });
@@ -48,7 +56,7 @@ module.exports = {
     if (email && buscarPorEmail(email)) v.error('email', 'Ya existe una cuenta con este email.');
     if (!v.valido()) return pintar(res, 'registro', { valores: v.valores, errores: v.errores, estado: 422 });
 
-    const usuario = m.usuarios.crear({ nombre: v.valores.nombre, email, hash });
+    const usuario = m.usuarios.crear({ nombre: v.valores.nombre, email, hash, rol: GERENTE, estado: 'activo' });
     const empresa = m.empresas.crear({
       usuarioId: usuario.id, razonSocial: v.valores.empresa, cif: '', email, telefono: '', direccion: '', estado: 'activa',
     });

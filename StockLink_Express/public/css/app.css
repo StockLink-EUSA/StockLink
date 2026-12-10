@@ -24,3 +24,9 @@
 
 /* El logo es blanco: se oscurece en el tema claro */
 :root[data-theme="light"] img.logo__icono { filter: invert(1); }
+
+/* Rol del usuario en el menú y casillas de almacenes */
+.usuario__rol { display: block; font-size: 0.85em; font-weight: 400; color: var(--sl-text-muted); }
+a.usuario__nombre { color: inherit; text-decoration: none; }
+.casillas { margin: 0; padding: 0; border: 0; }
+.casillas__opcion { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; }

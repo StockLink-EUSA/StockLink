@@ -8,9 +8,8 @@ module.exports = {
   campoFiltro: { categoria: 'categoriaId' },
 
   filas(req) {
-    const ex = inventario.calcularExistencias();
-    return m.productos.todos()
-      .filter(req.enAmbito)
+    const ex = req.existencias();
+    return req.misProductos(ex)
       .map((p) => {
         const stock = inventario.stockProducto(p.id, ex);
         return {
@@ -23,18 +22,18 @@ module.exports = {
   },
   textoBusqueda: (p) => `${p.nombre} ${p.referencia}`,
   esVisible: (r, req) => req.esMio(r),
-  opciones: (req) => ({ empresas: req.misEmpresas, categorias: m.categorias.todos() }),
+  opciones: (req) => ({ empresas: req.misEmpresas, categorias: m.categorias.todos().filter(req.esMio) }),
   valoresNuevos: (req) => ({ empresaId: req.empresaActiva?.id }),
 
   validar(v, { req, registro }) {
     v.texto('nombre', { obligatorio: true, max: 80 });
     const referencia = v.texto('referencia', { obligatorio: true, max: 20 }).toUpperCase();
     v.valores.referencia = referencia;
-    v.referencia('categoriaId', m.categorias, { obligatorio: true });
     const empresa = v.referencia('empresaId', m.empresas, {
       obligatorio: true,
       permitido: (e) => req.misEmpresas.includes(e),
     });
+    v.referencia('categoriaId', m.categorias, { obligatorio: true, permitido: (c) => c.empresaId === empresa?.id });
     if (empresa && m.productos.todos().some((p) => p.empresaId === empresa.id && p.referencia === referencia && p.id !== registro?.id)) {
       v.error('referencia', 'Esa referencia ya existe en la empresa.');
     }

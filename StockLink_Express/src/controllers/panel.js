@@ -3,17 +3,19 @@ const inventario = require('../models/inventario');
 const movimientos = require('./movimientos');
 
 function ver(req, res) {
-  const ex = inventario.calcularExistencias();
+  // El administrador no tiene inventario: su inicio es la gestión de usuarios
+  if (!req.puede('panel.ver')) return res.redirect('/usuarios');
+  const ex = req.existencias();
 
-  const productos = m.productos.todos().filter(req.enAmbito).map((p) => {
+  const productos = req.misProductos(ex).map((p) => {
     const stock = inventario.stockProducto(p.id, ex);
-    const almacenes = m.almacenes.todos()
+    const almacenes = req.misAlmacenes
       .filter((a) => ex.has(`${p.id}:${a.id}`))
       .map((a) => a.nombre);
     return { ...p, stock, estado: inventario.estadoStock(stock, p.stockMinimo), almacenes: almacenes.join(', ') || '—' };
   });
 
-  const almacenes = m.almacenes.todos().filter(req.enAmbito).map((a) => {
+  const almacenes = req.misAlmacenes.filter(req.enAmbito).map((a) => {
     const ocupadas = inventario.ocupacionAlmacen(a.id, ex);
     return { ...a, ocupadas, categoria: m.categorias.buscar(a.categoriaId)?.nombre, ...inventario.estadoAlmacen(ocupadas, a.capacidad) };
   });
@@ -37,7 +39,7 @@ function cambiarEmpresa(req, res) {
   else delete req.session.empresaId;
 
   // Solo se vuelve a rutas conocidas (evita redirecciones a otras webs)
-  const volver = ['/panel', '/productos', '/categorias', '/almacenes', '/movimientos', '/empresas'];
+  const volver = ['/panel', '/productos', '/categorias', '/almacenes', '/movimientos', '/empresas', '/usuarios', '/perfil'];
   res.redirect(volver.includes(req.body.volver) ? req.body.volver : '/panel');
 }
 

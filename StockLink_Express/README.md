@@ -11,7 +11,8 @@ npm install
 npm run dev        # http://localhost:3000 (se reinicia al guardar)
 ```
 
-Usuario de demostración: `admin@stocklink.es` · contraseña `stocklink123`
+Usuarios de demostración (contraseña `stocklink123`): `admin@stocklink.es`, `gerente@stocklink.es`,
+`encargado@stocklink.es` y `empleado@stocklink.es`.
 
 | Comando | Qué hace |
 | --- | --- |
@@ -62,13 +63,15 @@ solo define lo propio: qué se lista, cómo se valida y cuándo se puede borrar.
 | --- | --- |
 | `GET/POST /login`, `GET/POST /registro`, `POST /logout` | Acceso |
 | `GET /panel` | Panel de control |
+| `GET/POST /perfil` | Datos y contraseña propios |
+| `GET/POST /configuracion` | Configuración general (administrador) |
 | `POST /empresa-activa` | Cambiar de empresa |
 | `GET /{seccion}` | Listado (`?q=`, filtros, `?pagina=`, `?editar=ID`) |
 | `POST /{seccion}` | Crear |
 | `POST /{seccion}/ID` | Modificar |
 | `POST /{seccion}/ID/eliminar` | Eliminar |
 
-`{seccion}`: `empresas`, `almacenes`, `categorias`, `productos`, `movimientos`.
+`{seccion}`: `usuarios` (sin eliminar: se desactivan), `empresas`, `almacenes`, `categorias`, `productos`, `movimientos`.
 
 ## Reglas de negocio
 
@@ -76,7 +79,18 @@ solo define lo propio: qué se lista, cómo se valida y cuándo se puede borrar.
 - No se permite stock negativo ni superar la capacidad de un almacén.
 - Estado **crítico**: sin stock o menos de la mitad del mínimo. **Bajo**: en el mínimo o por debajo.
 - No se puede borrar un registro que otros estén usando.
-- Cada usuario solo ve sus empresas. Las categorías son comunes a todos.
+- Cada usuario solo ve los datos de sus empresas. Cada empresa tiene sus categorías.
+
+## Roles y permisos
+
+| Rol | Puede |
+| --- | --- |
+| Administrador | Usuarios, empresas y configuración. No accede al inventario |
+| Gerente | Todo en sus empresas, incluido su equipo |
+| Encargado | Productos y categorías; movimientos de sus almacenes |
+| Empleado | Consultar stock y registrar entradas y salidas en sus almacenes |
+
+La matriz completa está en `src/utils/permisos.js` y se comprueba en el servidor.
 
 ## Seguridad
 
@@ -87,5 +101,6 @@ formularios, validación en el servidor y salida escapada en EJS.
 
 - Datos en un archivo JSON (`data/db.json`). Siguiente paso: base de datos real.
 - Sesiones en memoria: se pierden al reiniciar.
-- No hay roles de usuario ni límite de intentos de acceso.
+- No hay límite de intentos de acceso.
+- Los usuarios de demostración se crean también en producción: cambia sus contraseñas.
 - No se pueden subir imágenes de productos.

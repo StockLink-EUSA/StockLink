@@ -6,18 +6,22 @@ const path = require('node:path');
 const bcrypt = require('bcryptjs');
 const config = require('../config');
 const semilla = require('./semilla.json');
+const migrar = require('./migrar');
 
 let datos = null;
 
+// Usuarios de demostración, uno por rol. Todos con la contraseña "stocklink123".
+const DEMO = [
+  { id: 1, nombre: 'Administrador', email: 'admin@stocklink.es', rol: 'administrador' },
+  { id: 2, nombre: 'Gema Gerente', email: 'gerente@stocklink.es', rol: 'gerente' },
+  { id: 3, nombre: 'Elena Encargada', email: 'encargado@stocklink.es', rol: 'encargado', gerenteId: 2, almacenIds: [5] },
+  { id: 4, nombre: 'Emilio Empleado', email: 'empleado@stocklink.es', rol: 'empleado', gerenteId: 2, almacenIds: [5] },
+];
+
 function datosIniciales() {
   const copia = structuredClone(semilla);
-  // Usuario de demostración
-  copia.usuarios.push({
-    id: 1,
-    nombre: 'Administrador',
-    email: 'admin@stocklink.es',
-    hash: bcrypt.hashSync('stocklink123', 10),
-  });
+  const hash = bcrypt.hashSync('stocklink123', 10);
+  copia.usuarios.push(...DEMO.map((u) => ({ ...structuredClone(u), hash, estado: 'activo' })));
   return copia;
 }
 
@@ -33,6 +37,7 @@ function cargar() {
   if (datos) return datos;
   if (fs.existsSync(config.archivoDatos)) {
     datos = JSON.parse(fs.readFileSync(config.archivoDatos, 'utf8'));
+    if (migrar(datos)) guardar();
   } else {
     datos = datosIniciales();
     guardar();

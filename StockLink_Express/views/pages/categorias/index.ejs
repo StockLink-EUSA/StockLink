@@ -1,4 +1,4 @@
-<%- include('../../partials/inicio', { titulo: 'Categorías', seccion: 'categorias', boton: 'Nueva categoría', subtitulo: 'Comunes a todas las empresas' }) %>
+<%- include('../../partials/inicio', { titulo: 'Categorías', seccion: 'categorias', boton: 'Nueva categoría' }) %>
 
 <section class="panel" aria-labelledby="titulo-listado">
   <header class="panel__cabecera">
@@ -13,6 +13,7 @@
       <thead>
         <tr>
           <th class="tabla-datos__encabezado" scope="col">Categoría</th>
+          <th class="tabla-datos__encabezado" scope="col">Empresa</th>
           <th class="tabla-datos__encabezado" scope="col">Descripción</th>
           <th class="tabla-datos__encabezado" scope="col">Productos</th>
           <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
@@ -22,6 +23,7 @@
         <% for (const f of filas) { %>
           <tr class="tabla-datos__fila">
             <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.nombre %></span> <span class="tabla-datos__referencia"><%= f.slug %></span></td>
+            <td class="tabla-datos__celda"><%= f.empresa %></td>
             <td class="tabla-datos__celda"><%= f.descripcion %></td>
             <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.numProductos %></td>
             <td class="tabla-datos__celda tabla-datos__celda--acciones">
@@ -30,7 +32,7 @@
           </tr>
         <% } %>
         <% if (!filas.length) { %>
-          <tr><td class="tabla-datos__celda" colspan="4">No hay resultados.</td></tr>
+          <tr><td class="tabla-datos__celda" colspan="5">No hay resultados.</td></tr>
         <% } %>
       </tbody>
     </table>
@@ -39,10 +41,13 @@
   <%- include('../../partials/paginacion') %>
 </section>
 
+<% if (registro || puede('categorias.crear')) { %>
 <%- include('../../partials/form-inicio', { seccion: 'categorias', entidad: 'categoría', titulo: 'Nueva categoría' }) %>
 <%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'empresaId', etiqueta: 'Empresa', tipo: 'select', obligatorio: true, opciones: empresas.map((e) => [e.id, e.razonSocial]) }) %>
 <%- include('../../partials/campo', { nombre: 'slug', etiqueta: 'Identificador', ayuda: 'Texto corto sin espacios ni tildes. Si lo dejas vacío se genera solo.' }) %>
 <%- include('../../partials/campo', { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', completo: true }) %>
 <%- include('../../partials/form-fin', { seccion: 'categorias', entidad: 'categoría' }) %>
+<% } %>
 
 <%- include('../../partials/fin') %>

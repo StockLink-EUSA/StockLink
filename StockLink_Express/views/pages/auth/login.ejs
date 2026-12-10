@@ -24,6 +24,6 @@
           </div>
         </div>
         <button class="boton boton--principal boton--bloque" type="submit">Entrar</button>
-        <p class="acceso__pie">¿No tienes cuenta? <a class="acceso__enlace" href="/registro">Crear cuenta</a></p>
+        <% if (registroAbierto) { %><p class="acceso__pie">¿No tienes cuenta? <a class="acceso__enlace" href="/registro">Crear cuenta</a></p><% } %>
       </form>
 <%- include('../../partials/acceso-fin') %>

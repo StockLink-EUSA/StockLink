@@ -1,0 +1,62 @@
+<%- include('../../partials/inicio', { titulo: 'Usuarios', seccion: 'usuarios', boton: 'Nuevo usuario', subtitulo: 'Cuentas y permisos' }) %>
+
+<section class="panel" aria-labelledby="titulo-listado">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-listado">Listado de usuarios</h2>
+    <span class="panel__informacion"><%= paginacion.total %> elementos</span>
+  </header>
+
+  <%- include('../../partials/filtros', { seccion: 'usuarios', placeholder: 'Buscar por nombre, email o almacén', selects: [{ nombre: 'rol', etiqueta: 'Filtrar por rol', todos: 'Todos los roles', opciones: roles }, { nombre: 'estado', etiqueta: 'Filtrar por estado', todos: 'Todos los estados', opciones: [['activo', 'Activo'], ['inactivo', 'Inactivo']] }] }) %>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th class="tabla-datos__encabezado" scope="col">Usuario</th>
+          <th class="tabla-datos__encabezado" scope="col">Rol</th>
+          <th class="tabla-datos__encabezado" scope="col">Almacenes</th>
+          <th class="tabla-datos__encabezado" scope="col">Estado</th>
+          <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const f of filas) { %>
+          <tr class="tabla-datos__fila">
+            <td class="tabla-datos__celda"><span class="tabla-datos__producto"><%= f.nombre %></span> <span class="tabla-datos__referencia"><%= f.email %></span></td>
+            <td class="tabla-datos__celda"><%= ROLES[f.rol] %></td>
+            <td class="tabla-datos__celda"><%= f.almacenes || '—' %></td>
+            <td class="tabla-datos__celda"><span class="etiqueta etiqueta--<%= f.estado === 'activo' ? 'correcta' : 'advertencia' %>"><%= f.estado === 'activo' ? 'Activo' : 'Inactivo' %></span></td>
+            <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <%- include('../../partials/acciones', { seccion: 'usuarios', id: f.id, nombre: f.nombre }) %>
+            </td>
+          </tr>
+        <% } %>
+        <% if (!filas.length) { %>
+          <tr><td class="tabla-datos__celda" colspan="5">No hay resultados.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../../partials/paginacion') %>
+</section>
+
+<%- include('../../partials/form-inicio', { seccion: 'usuarios', entidad: 'usuario', titulo: 'Nuevo usuario' }) %>
+<%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'email', etiqueta: 'Email', tipo: 'email', obligatorio: true }) %>
+<%- include('../../partials/campo', { nombre: 'rol', etiqueta: 'Rol', tipo: 'select', obligatorio: true, opciones: roles }) %>
+<%- include('../../partials/campo', { nombre: 'estado', etiqueta: 'Estado', tipo: 'select', obligatorio: true, opciones: [['activo', 'Activo'], ['inactivo', 'Inactivo']] }) %>
+<%# La contraseña nunca se devuelve rellena %>
+<%- include('../../partials/campo', { nombre: 'contrasena', etiqueta: 'Contraseña', tipo: 'password', obligatorio: !registro, valores: {}, atributos: 'autocomplete="new-password" minlength="8"', ayuda: registro ? 'Déjala vacía para no cambiarla.' : 'Mínimo 8 caracteres.' }) %>
+<% const marcados = [valores.almacenIds || []].flat().map(Number); %>
+<fieldset class="casillas formulario__campo formulario__campo--completo" <%- errores.almacenIds ? 'aria-describedby="almacenIds-error"' : '' %>>
+  <legend class="campo__etiqueta">Almacenes asignados (encargado y empleado)</legend>
+  <% for (const [id, texto] of almacenes) { %>
+    <label class="casillas__opcion"><input type="checkbox" name="almacenIds" value="<%= id %>" <%= marcados.includes(id) ? 'checked' : '' %>> <%= texto %></label>
+  <% } %>
+  <% if (!almacenes.length) { %><p class="campo__ayuda">Crea antes un almacén.</p><% } %>
+  <% if (errores.almacenIds) { %><p class="campo__error" id="almacenIds-error"><%= errores.almacenIds %></p><% } %>
+</fieldset>
+<%- include('../../partials/form-fin', { seccion: 'usuarios', entidad: 'usuario' }) %>
+
+<%- include('../../partials/fin') %>

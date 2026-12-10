@@ -9,13 +9,15 @@
   <article class="tarjeta-estadistica tarjeta-estadistica--correcta">
     <h2 class="tarjeta-estadistica__etiqueta">Unidades totales</h2>
     <p class="tarjeta-estadistica__valor"><%= resumen.unidades %> uds.</p>
-    <p class="tarjeta-estadistica__ayuda">En todos los almacenes</p>
+    <p class="tarjeta-estadistica__ayuda">En tus almacenes</p>
   </article>
+  <% if (puede('precios.ver')) { %>
   <article class="tarjeta-estadistica tarjeta-estadistica--advertencia">
     <h2 class="tarjeta-estadistica__etiqueta">Valor en stock</h2>
     <p class="tarjeta-estadistica__valor"><%= formato.euros(resumen.valor) %></p>
     <p class="tarjeta-estadistica__ayuda">A precio de coste</p>
   </article>
+  <% } %>
   <article class="tarjeta-estadistica tarjeta-estadistica--peligro">
     <h2 class="tarjeta-estadistica__etiqueta">Alertas críticas</h2>
     <p class="tarjeta-estadistica__valor"><%= resumen.criticas %></p>
@@ -77,6 +79,7 @@
   </section>
 </div>
 
+<% if (puede('almacenes.ver')) { %>
 <section class="panel" aria-labelledby="titulo-capacidad">
   <header class="panel__cabecera">
     <h2 class="panel__titulo" id="titulo-capacidad">Capacidad por almacén</h2>
@@ -102,5 +105,6 @@
     </div>
   </div>
 </section>
+<% } %>
 
 <%- include('../../partials/fin') %>

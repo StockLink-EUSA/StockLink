@@ -1,5 +1,6 @@
 const m = require('../models');
 const inventario = require('../models/inventario');
+const { EMPLEADO } = require('../utils/permisos');
 
 const TIPOS = ['entrada', 'salida', 'traspaso'];
 
@@ -10,6 +11,7 @@ module.exports = {
 
   filas(req) {
     return m.movimientos.todos()
+      .filter((mov) => visible(mov, req))
       .map((mov) => {
         const producto = m.productos.buscar(mov.productoId);
         return {
@@ -19,25 +21,30 @@ module.exports = {
           almacen: String(mov.almacenId),
           nombreAlmacen: m.almacenes.buscar(mov.almacenId).nombre,
           nombreDestino: mov.destinoId ? m.almacenes.buscar(mov.destinoId).nombre : null,
+          modificable: modificable(mov, req),
         };
       })
       .filter(req.enAmbito)
       .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id);
   },
   textoBusqueda: (f) => `${f.producto.nombre} ${f.producto.referencia} ${f.motivo} ${f.documento} ${f.usuario}`,
+  // El origen debe ser un almacén propio; el destino puede ser cualquiera de la empresa
   opciones: (req) => ({
     productos: m.productos.todos().filter(req.enAmbito),
-    almacenes: m.almacenes.todos().filter(req.enAmbito),
+    almacenes: req.misAlmacenes.filter(req.enAmbito),
+    destinos: m.almacenes.todos().filter(req.enAmbito),
   }),
-  esVisible: (mov, req) => req.esMio(m.productos.buscar(mov.productoId)),
+  esVisible: (mov, req) => visible(mov, req),
+  esModificable: (mov, req) => modificable(mov, req),
   valoresNuevos: () => ({ fecha: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }) }),
 
   validar(v, { req, registro }) {
     const mio = { obligatorio: true, permitido: req.esMio };
     const tipo = v.opcion('tipo', TIPOS, { obligatorio: true });
+    if (tipo === 'traspaso' && !req.puede('movimientos.traspasar')) v.error('tipo', 'No tienes permiso para hacer traspasos.');
     v.fecha('fecha');
     const producto = v.referencia('productoId', m.productos, mio);
-    const origen = v.referencia('almacenId', m.almacenes, mio);
+    const origen = v.referencia('almacenId', m.almacenes, { obligatorio: true, permitido: req.esMiAlmacen });
     let destino;
     if (tipo === 'traspaso') {
       destino = v.referencia('destinoId', m.almacenes, mio);
@@ -60,7 +67,7 @@ module.exports = {
     );
     if (problema) v.error('cantidad', problema);
   },
-  alCrear: (req, res) => ({ usuario: res.locals.usuario.nombre }),
+  alCrear: (req) => ({ usuario: req.usuario.nombre, usuarioId: req.usuario.id }),
 
   impedimentoBorrado(mov) {
     return inventario.comprobarMovimientos(
@@ -69,3 +76,14 @@ module.exports = {
     );
   },
 };
+
+// Se ven los movimientos que entran o salen de mis almacenes. El empleado, solo los suyos.
+function visible(mov, req) {
+  if (req.usuario.rol === EMPLEADO && mov.usuarioId !== req.usuario.id) return false;
+  return [mov.almacenId, mov.destinoId].some((id) => id && req.esMiAlmacen({ id }));
+}
+
+// Solo se corrigen los que parten de mis almacenes
+function modificable(mov, req) {
+  return req.puede('movimientos.editar') && req.esMiAlmacen({ id: mov.almacenId });
+}
