@@ -1,6 +1,4 @@
-# Sprint 1 - Presupuesto básico
-
-## 1.4 Presupuesto básico
+# 4. Presupuesto básico
 
 ### 1.4.1 Base de la estimación de horas
 

@@ -1,4 +1,4 @@
-## Tarea T-3.2 · Optimización de imágenes ráster
+## 2. Optimización de imágenes ráster
 
 Páginas donde se usarán: Productos (fotografías de los artículos del catálogo).
 

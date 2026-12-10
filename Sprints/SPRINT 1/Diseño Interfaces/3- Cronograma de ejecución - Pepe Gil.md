@@ -1,4 +1,4 @@
-# Sprint 1 - Cronograma de ejecución
+# 3. Cronograma de ejecución
 
 1.3 **Cronograma de ejecución**  
    * Dividir el proyecto en fases (análisis, diseño, validación, ajustes).  

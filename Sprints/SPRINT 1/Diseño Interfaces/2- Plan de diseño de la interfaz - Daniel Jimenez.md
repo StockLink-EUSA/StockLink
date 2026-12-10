@@ -1,4 +1,4 @@
-# Sprint 1 - Plan de diseño de la interfaz
+# 2. Plan de diseño de la interfaz
 
 
 1.2 **Plan de diseño de la interfaz**  

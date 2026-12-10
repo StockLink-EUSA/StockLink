@@ -1,4 +1,4 @@
-# Sprint 4 - 1. Estándares W3C y Arquitectura Semántica
+# 1. Estándares W3C y Arquitectura Semántica
 
 Se han revisado las dos versiones de la web , con 8 páginas cada una:
 

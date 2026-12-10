@@ -1,4 +1,4 @@
-## Tarea T-3.4 · Codificación y tratamiento de vídeo y audio
+## 4. Codificación y tratamiento de vídeo y audio
 
 Páginas donde se usan: Login y Registro (vídeo de fondo en bucle, integrado por Daniel Jiménez con el nombre `fondo-acceso`). El sonido de alerta queda preparado en `assets/media/` para su integración. El vídeo demo se preparó y se probó, pero se ha retirado de la web en favor del vídeo de fondo.
 
