@@ -1,0 +1,21 @@
+<%- include('../../partials/acceso-inicio', { titulo: 'Recuperar contraseña', descripcion: 'Recupera el acceso a tu cuenta de StockLink.', pagina: 'recuperar' }) %>
+      <form class="acceso__formulario" action="/recuperar" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="acceso__cabecera">
+          <h1 class="acceso__encabezado">Recuperar contraseña</h1>
+          <p class="acceso__subtitulo">Te enviaremos un enlace por email</p>
+        </div>
+        <% if (enviado) { %><p class="aviso aviso--correcto" role="status">Si hay una cuenta activa con ese email, recibirás un enlace para cambiar la contraseña.</p><% } %>
+        <div class="acceso__campos">
+          <div class="campo">
+            <div class="campo__cabecera">
+              <label class="campo__etiqueta" for="email">Email</label>
+            </div>
+            <input class="campo__entrada" id="email" name="email" type="email" autocomplete="email" required value="<%= valores.email || '' %>">
+            <% if (errores.email) { %><p class="campo__error"><%= errores.email %></p><% } %>
+          </div>
+        </div>
+        <button class="boton boton--principal boton--bloque" type="submit">Enviar enlace</button>
+        <p class="acceso__pie"><a class="acceso__enlace" href="/login">Volver a iniciar sesión</a></p>
+      </form>
+<%- include('../../partials/acceso-fin') %>

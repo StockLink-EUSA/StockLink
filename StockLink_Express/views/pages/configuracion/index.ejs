@@ -1,0 +1,18 @@
+<%- include('../../partials/inicio', { titulo: 'Configuración', seccion: 'configuracion', subtitulo: 'Ajustes generales de la plataforma' }) %>
+
+<section class="panel" aria-labelledby="titulo-formulario">
+  <header class="panel__cabecera">
+    <h2 class="panel__titulo" id="titulo-formulario">Acceso</h2>
+  </header>
+  <div class="panel__contenido">
+    <form class="formulario" action="/configuracion" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="casillas__opcion"><input type="checkbox" name="registroAbierto" value="si" <%= configuracion.registroAbierto ? 'checked' : '' %>> Permitir que se registren cuentas nuevas</label>
+      <div class="formulario__acciones">
+        <button class="boton boton--principal" type="submit">Guardar configuración</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../../partials/fin') %>

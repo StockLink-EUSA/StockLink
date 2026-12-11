@@ -18,4 +18,8 @@ module.exports = {
   cookieSegura: process.env.COOKIE_SEGURA === 'true',
   archivoDatos: path.resolve(raiz, process.env.DATA_FILE || 'data/db.json'),
   porPagina: 10,
+  // Dirección pública de la web, para los enlaces de los correos
+  urlBase: (process.env.APP_URL || `http://localhost:${Number(process.env.PORT) || 3000}`).replace(/\/$/, ''),
+  smtpUrl: process.env.SMTP_URL || '',
+  correoRemitente: process.env.MAIL_FROM || 'StockLink <no-responder@stocklink.es>',
 };

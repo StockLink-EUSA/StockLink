@@ -5,6 +5,7 @@
           <h1 class="acceso__encabezado">Iniciar sesión</h1>
           <p class="acceso__subtitulo">Accede a tu panel de control</p>
         </div>
+        <% if (locals.aviso) { %><p class="aviso aviso--<%= aviso.tipo %>" role="status"><%= aviso.texto %></p><% } %>
         <% if (errores.general) { %><p class="aviso aviso--error" role="alert"><%= errores.general %></p><% } %>
         <div class="acceso__campos">
           <div class="campo">
@@ -24,6 +25,7 @@
           </div>
         </div>
         <button class="boton boton--principal boton--bloque" type="submit">Entrar</button>
-        <p class="acceso__pie">¿No tienes cuenta? <a class="acceso__enlace" href="/registro">Crear cuenta</a></p>
+        <p class="acceso__pie"><a class="acceso__enlace" href="/recuperar">¿Has olvidado tu contraseña?</a></p>
+        <% if (registroAbierto) { %><p class="acceso__pie">¿No tienes cuenta? <a class="acceso__enlace" href="/registro">Crear cuenta</a></p><% } %>
       </form>
 <%- include('../../partials/acceso-fin') %>

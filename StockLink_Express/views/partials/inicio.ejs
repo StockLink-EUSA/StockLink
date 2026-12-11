@@ -8,9 +8,9 @@
         <header class="aplicacion__cabecera">
           <div>
             <h1 class="aplicacion__titulo"><%= titulo %></h1>
-            <p class="aplicacion__subtitulo"><%= empresaActiva ? 'Empresa: ' + empresaActiva.razonSocial : 'Todas las empresas de la cuenta' %></p>
+            <p class="aplicacion__subtitulo"><%= locals.subtitulo || (empresaActiva ? 'Empresa: ' + empresaActiva.razonSocial : 'Todas tus empresas') %></p>
           </div>
-          <% if (locals.boton) { %><a class="boton boton--principal" href="/<%= seccion %>#formulario"><%= locals.boton %></a><% } %>
+          <% if (locals.boton && puede(seccion + '.crear')) { %><a class="boton boton--principal" href="/<%= seccion %>#formulario"><%= locals.boton %></a><% } %>
         </header>
         <% if (aviso) { %>
           <p class="aviso aviso--<%= aviso.tipo %>" role="<%= aviso.tipo === 'error' ? 'alert' : 'status' %>"><%= aviso.texto %></p>

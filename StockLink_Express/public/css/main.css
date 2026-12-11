@@ -262,10 +262,12 @@ td {
   display: grid;
   min-height: 100vh;
   grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
 }
 @media (min-width: 48rem) {
   .aplicacion {
     grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-rows: none;
   }
 }
 .aplicacion__barra-lateral {
@@ -281,6 +283,7 @@ td {
     position: sticky;
     top: 0;
     height: 100vh;
+    overflow-y: auto;
     border-right: 1px solid var(--sl-border);
     border-bottom: 0;
   }
@@ -444,6 +447,35 @@ td {
   margin-left: auto;
 }
 
+.boton.menu-boton {
+  display: none;
+}
+
+@media (max-width: 47.98rem) {
+  .aplicacion__barra-lateral--plegable {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .aplicacion__barra-lateral--plegable .boton.menu-boton {
+    display: inline-flex;
+  }
+  .aplicacion__barra-lateral--plegable .navegacion,
+  .aplicacion__barra-lateral--plegable .usuario {
+    display: none;
+  }
+  .aplicacion__barra-lateral--plegable.aplicacion__barra-lateral--abierta .navegacion {
+    display: flex;
+  }
+  .aplicacion__barra-lateral--plegable.aplicacion__barra-lateral--abierta .usuario {
+    display: flex;
+  }
+  .aplicacion__barra-lateral--plegable.aplicacion__barra-lateral--abierta .navegacion,
+  .aplicacion__barra-lateral--plegable.aplicacion__barra-lateral--abierta .usuario {
+    width: 100%;
+  }
+}
 .usuario {
   display: flex;
   flex-direction: row;
