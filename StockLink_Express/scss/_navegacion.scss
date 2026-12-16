@@ -64,6 +64,46 @@
   }
 }
 
+// ---------- Menú plegable (solo en móvil) ----------
+// El botón no se ve salvo que js/menu.js active el plegado.
+// Sin JavaScript, el menú aparece completo.
+.boton.menu-boton {
+  display: none;
+}
+
+@media (max-width: ($ancho-tablet - 0.02rem)) {
+  .aplicacion__barra-lateral--plegable {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    .boton.menu-boton {
+      display: inline-flex;
+    }
+
+    .navegacion,
+    .usuario {
+      display: none;
+    }
+
+    &.aplicacion__barra-lateral--abierta {
+      .navegacion {
+        display: flex;
+      }
+
+      .usuario {
+        display: flex;
+      }
+
+      .navegacion,
+      .usuario {
+        width: 100%;
+      }
+    }
+  }
+}
+
 // ---------- Usuario (parte inferior de la barra lateral) ----------
 .usuario {
   @include flex-fila($hueco: 0.75rem);

@@ -43,13 +43,15 @@
   <%- include('../../partials/paginacion') %>
 </section>
 
+<% if (registro || puede('almacenes.crear')) { %>
 <%- include('../../partials/form-inicio', { seccion: 'almacenes', entidad: 'almacén', titulo: 'Nuevo almacén' }) %>
 <%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'empresaId', etiqueta: 'Empresa', tipo: 'select', obligatorio: true, opciones: empresas.map((e) => [e.id, e.razonSocial]) }) %>
 <%- include('../../partials/campo', { nombre: 'direccion', etiqueta: 'Dirección' }) %>
 <%- include('../../partials/campo', { nombre: 'ciudad', etiqueta: 'Ciudad y provincia', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'capacidad', etiqueta: 'Capacidad máxima (uds.)', tipo: 'number', obligatorio: true, atributos: 'min="1" step="1"' }) %>
-<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría principal', tipo: 'select', opciones: categorias.map((c) => [c.id, c.nombre]) }) %>
+<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría principal', tipo: 'select', opciones: categorias.map((c) => [c.id, c.nombre + (empresas.length > 1 ? ' · ' + empresas.find((e) => e.id === c.empresaId).razonSocial : '')]) }) %>
 <%- include('../../partials/form-fin', { seccion: 'almacenes', entidad: 'almacén' }) %>
+<% } %>
 
 <%- include('../../partials/fin') %>

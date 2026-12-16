@@ -1,4 +1,7 @@
 <%- include('../../partials/acceso-inicio', { titulo: 'Crear cuenta', descripcion: 'Crea tu cuenta de StockLink y empieza a gestionar tu inventario.', pagina: 'registro' }) %>
+      <% if (!registroAbierto) { %>
+        <p class="aviso aviso--error" role="alert">El registro está cerrado. Pide una cuenta al administrador.</p>
+      <% } else { %>
       <form class="acceso__formulario" action="/registro" method="post" novalidate>
         <input type="hidden" name="_csrf" value="<%= csrf %>">
         <div class="acceso__cabecera">
@@ -48,4 +51,5 @@
         <button class="boton boton--principal boton--bloque" type="submit">Crear cuenta</button>
         <p class="acceso__pie">¿Ya tienes cuenta? <a class="acceso__enlace" href="/login">Iniciar sesión</a></p>
       </form>
+      <% } %>
 <%- include('../../partials/acceso-fin') %>

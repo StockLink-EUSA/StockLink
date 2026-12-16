@@ -4,6 +4,7 @@ const express = require('express');
 const session = require('express-session');
 const config = require('./config');
 const csrf = require('./middlewares/csrf');
+const imagenes = require('./utils/imagenes');
 const { noEncontrado, gestorErrores } = require('./middlewares/errores');
 const rutas = require('./routes');
 
@@ -34,6 +35,8 @@ module.exports = function crearApp() {
     saveUninitialized: false,
     cookie: { httpOnly: true, sameSite: 'lax', secure: config.cookieSegura, maxAge: 8 * 60 * 60 * 1000 },
   }));
+  // Los formularios de producto pueden llevar una imagen
+  app.post(['/productos', '/productos/:id'], imagenes.recibir);
   app.use(csrf);
 
   app.use(rutas);

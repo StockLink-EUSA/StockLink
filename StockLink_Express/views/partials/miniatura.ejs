@@ -1,4 +1,8 @@
-<% if (producto.imagen) { %>
+<% if (producto.archivoImagen) { %>
+  <span class="producto__miniatura">
+    <img src="/productos/<%= producto.id %>/imagen?v=<%= producto.archivoImagen.slice(0, 8) %>" alt="<%= producto.nombre %>" width="40" height="40" loading="lazy" decoding="async">
+  </span>
+<% } else if (producto.imagen) { %>
   <picture class="producto__miniatura">
     <source srcset="/img/productos/<%= producto.imagen %>.avif" type="image/avif">
     <img src="/img/productos/<%= producto.imagen %>.webp" alt="<%= producto.imagenAlt %>" width="40" height="40" loading="lazy" decoding="async">

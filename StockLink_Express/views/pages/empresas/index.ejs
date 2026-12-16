@@ -43,7 +43,11 @@
   <%- include('../../partials/paginacion') %>
 </section>
 
+<% if (registro || puede('empresas.crear')) { %>
 <%- include('../../partials/form-inicio', { seccion: 'empresas', entidad: 'empresa', titulo: 'Nueva empresa' }) %>
+<% if (gerentes.length && !registro) { %>
+<%- include('../../partials/campo', { nombre: 'usuarioId', etiqueta: 'Gerente', tipo: 'select', obligatorio: true, opciones: gerentes.map((g) => [g.id, g.nombre + ' (' + g.email + ')']) }) %>
+<% } %>
 <%- include('../../partials/campo', { nombre: 'razonSocial', etiqueta: 'Razón social', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'cif', etiqueta: 'CIF', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'email', etiqueta: 'Email', tipo: 'email', obligatorio: true }) %>
@@ -51,5 +55,6 @@
 <%- include('../../partials/campo', { nombre: 'direccion', etiqueta: 'Dirección' }) %>
 <%- include('../../partials/campo', { nombre: 'estado', etiqueta: 'Estado', tipo: 'select', obligatorio: true, opciones: [['activa', 'Activa'], ['inactiva', 'Inactiva']] }) %>
 <%- include('../../partials/form-fin', { seccion: 'empresas', entidad: 'empresa' }) %>
+<% } %>
 
 <%- include('../../partials/fin') %>

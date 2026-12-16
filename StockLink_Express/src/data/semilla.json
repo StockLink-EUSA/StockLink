@@ -9,7 +9,7 @@
       "telefono": "954 000 111",
       "direccion": "",
       "estado": "activa",
-      "usuarioId": 1
+      "usuarioId": 2
     },
     {
       "id": 2,
@@ -19,7 +19,7 @@
       "telefono": "955 000 222",
       "direccion": "",
       "estado": "activa",
-      "usuarioId": 1
+      "usuarioId": 2
     },
     {
       "id": 3,
@@ -29,7 +29,7 @@
       "telefono": "918 000 333",
       "direccion": "",
       "estado": "activa",
-      "usuarioId": 1
+      "usuarioId": 2
     },
     {
       "id": 4,
@@ -39,7 +39,7 @@
       "telefono": "948 000 444",
       "direccion": "",
       "estado": "inactiva",
-      "usuarioId": 1
+      "usuarioId": 2
     },
     {
       "id": 5,
@@ -49,7 +49,7 @@
       "telefono": "955 000 555",
       "direccion": "",
       "estado": "activa",
-      "usuarioId": 1
+      "usuarioId": 2
     }
   ],
   "almacenes": [
@@ -104,31 +104,36 @@
       "id": 1,
       "nombre": "Periféricos",
       "slug": "perifericos",
-      "descripcion": "Ratones, teclados y accesorios de entrada."
+      "descripcion": "Ratones, teclados y accesorios de entrada.",
+      "empresaId": 1
     },
     {
       "id": 2,
       "nombre": "Ordenadores",
       "slug": "ordenadores",
-      "descripcion": "Equipos de sobremesa y portátiles."
+      "descripcion": "Equipos de sobremesa y portátiles.",
+      "empresaId": 1
     },
     {
       "id": 3,
       "nombre": "Pantallas",
       "slug": "pantallas",
-      "descripcion": "Monitores y proyectores."
+      "descripcion": "Monitores y proyectores.",
+      "empresaId": 1
     },
     {
       "id": 4,
       "nombre": "Almacenamiento",
       "slug": "almacenamiento",
-      "descripcion": "Discos duros, SSD y memorias USB."
+      "descripcion": "Discos duros, SSD y memorias USB.",
+      "empresaId": 1
     },
     {
       "id": 5,
       "nombre": "Flor cortada",
       "slug": "flor-cortada",
-      "descripcion": "Flores frescas de corte: claveles, calas y ramos."
+      "descripcion": "Flores frescas de corte: claveles, calas y ramos.",
+      "empresaId": 5
     }
   ],
   "productos": [
@@ -242,7 +247,7 @@
       "referencia": "ROB-001",
       "categoriaId": 5,
       "empresaId": 5,
-      "precioCoste": 1.0,
+      "precioCoste": 1,
       "precioVenta": null,
       "stockMinimo": 40,
       "descripcion": "",
@@ -268,7 +273,7 @@
       "referencia": "TEC-001",
       "categoriaId": 1,
       "empresaId": 1,
-      "precioCoste": 11.0,
+      "precioCoste": 11,
       "precioVenta": null,
       "stockMinimo": 20,
       "descripcion": "",
@@ -281,7 +286,7 @@
       "referencia": "POR-001",
       "categoriaId": 2,
       "empresaId": 1,
-      "precioCoste": 420.0,
+      "precioCoste": 420,
       "precioVenta": null,
       "stockMinimo": 5,
       "descripcion": "",
@@ -294,7 +299,7 @@
       "referencia": "MON-001",
       "categoriaId": 3,
       "empresaId": 1,
-      "precioCoste": 95.0,
+      "precioCoste": 95,
       "precioVenta": null,
       "stockMinimo": 10,
       "descripcion": "",
@@ -375,7 +380,8 @@
       "cantidad": 200,
       "documento": "M-0023",
       "motivo": "Reposición pedido #M-0023",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     },
     {
       "id": 2,
@@ -387,7 +393,8 @@
       "cantidad": 90,
       "documento": "CLI-0447",
       "motivo": "Pedido cliente #CLI-0447",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     },
     {
       "id": 3,
@@ -399,7 +406,8 @@
       "cantidad": 55,
       "documento": "CLI-0431",
       "motivo": "Pedido cliente #CLI-0431",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     },
     {
       "id": 4,
@@ -411,7 +419,8 @@
       "cantidad": 30,
       "documento": "CLI-0436",
       "motivo": "Pedido cliente #CLI-0436",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     },
     {
       "id": 5,
@@ -423,7 +432,8 @@
       "cantidad": 400,
       "documento": "M-0024",
       "motivo": "Reposición pedido #M-0024",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     },
     {
       "id": 6,
@@ -435,7 +445,11 @@
       "cantidad": 220,
       "documento": "M-0025",
       "motivo": "Reposición pedido #M-0025",
-      "usuario": "Administrador"
+      "usuario": "Gema Gerente",
+      "usuarioId": 2
     }
-  ]
+  ],
+  "configuracion": {
+    "registroAbierto": true
+  }
 }

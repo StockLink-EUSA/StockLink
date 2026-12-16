@@ -1,7 +1,11 @@
 <div class="acciones">
+  <% if (puede(seccion + '.editar')) { %>
   <a class="boton boton--fantasma boton--pequeno" href="/<%= seccion %>?editar=<%= id %>#formulario" aria-label="Editar <%= nombre %>">Editar</a>
+  <% } %>
+  <% if (puede(seccion + '.eliminar')) { %>
   <form class="acciones__formulario" action="/<%= seccion %>/<%= id %>/eliminar" method="post">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
     <button class="boton boton--fantasma boton--pequeno boton--peligro" type="submit" aria-label="Eliminar <%= nombre %>">Eliminar</button>
   </form>
+  <% } %>
 </div>

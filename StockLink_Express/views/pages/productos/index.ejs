@@ -6,7 +6,7 @@
     <span class="panel__informacion"><%= paginacion.total %> elementos</span>
   </header>
 
-  <%- include('../../partials/filtros', { seccion: 'productos', placeholder: 'Buscar por nombre o referencia', selects: [{ nombre: 'categoria', etiqueta: 'Filtrar por categoría', todos: 'Todas las categorías', opciones: categorias.map((c) => [c.id, c.nombre]) }, { nombre: 'estado', etiqueta: 'Filtrar por estado', todos: 'Todos los estados', opciones: [['correcto', 'Correcto'], ['bajo', 'Stock bajo'], ['critico', 'Crítico']] }] }) %>
+  <%- include('../../partials/filtros', { seccion: 'productos', placeholder: 'Buscar por nombre o referencia', selects: [{ nombre: 'categoria', etiqueta: 'Filtrar por categoría', todos: 'Todas las categorías', opciones: categorias.map((c) => [c.id, c.nombre + (empresas.length > 1 ? ' · ' + empresas.find((e) => e.id === c.empresaId).razonSocial : '')]) }, { nombre: 'estado', etiqueta: 'Filtrar por estado', todos: 'Todos los estados', opciones: [['correcto', 'Correcto'], ['bajo', 'Stock bajo'], ['critico', 'Crítico']] }] }) %>
 
   <div class="tabla-contenedor">
     <table class="tabla-datos">
@@ -14,7 +14,7 @@
         <tr>
           <th class="tabla-datos__encabezado" scope="col">Producto</th>
           <th class="tabla-datos__encabezado" scope="col">Categoría</th>
-          <th class="tabla-datos__encabezado" scope="col">Precio coste</th>
+          <% if (puede('precios.ver')) { %><th class="tabla-datos__encabezado" scope="col">Precio coste</th><% } %>
           <th class="tabla-datos__encabezado" scope="col">Stock</th>
           <th class="tabla-datos__encabezado" scope="col">Estado</th>
           <th class="tabla-datos__encabezado tabla-datos__encabezado--acciones" scope="col">Acciones</th>
@@ -33,8 +33,15 @@
               </div>
             </td>
             <td class="tabla-datos__celda"><%= f.categoria %></td>
-            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= formato.euros(f.precioCoste) %></td>
-            <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= f.stock %> uds.</td>
+            <% if (puede('precios.ver')) { %><td class="tabla-datos__celda tabla-datos__celda--numerica"><%= formato.euros(f.precioCoste) %></td><% } %>
+            <td class="tabla-datos__celda tabla-datos__celda--numerica">
+              <%= f.stock %> uds.
+              <% if (f.desglose.length) { %>
+                <ul class="desglose" aria-label="Stock por almacén">
+                  <% for (const a of f.desglose) { %><li><%= a.nombre %>: <%= a.unidades %></li><% } %>
+                </ul>
+              <% } %>
+            </td>
             <td class="tabla-datos__celda"><%- include('../../partials/estado-stock', { estado: f.estado }) %></td>
             <td class="tabla-datos__celda tabla-datos__celda--acciones">
               <%- include('../../partials/acciones', { seccion: 'productos', id: f.id, nombre: f.nombre }) %>
@@ -51,15 +58,21 @@
   <%- include('../../partials/paginacion') %>
 </section>
 
-<%- include('../../partials/form-inicio', { seccion: 'productos', entidad: 'producto', titulo: 'Nuevo producto' }) %>
+<% if (registro || puede('productos.crear')) { %>
+<%- include('../../partials/form-inicio', { seccion: 'productos', entidad: 'producto', titulo: 'Nuevo producto', multipart: true }) %>
 <%- include('../../partials/campo', { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'referencia', etiqueta: 'Referencia', obligatorio: true }) %>
-<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría', tipo: 'select', obligatorio: true, opciones: categorias.map((c) => [c.id, c.nombre]) }) %>
+<%- include('../../partials/campo', { nombre: 'categoriaId', etiqueta: 'Categoría', tipo: 'select', obligatorio: true, opciones: categorias.map((c) => [c.id, c.nombre + (empresas.length > 1 ? ' · ' + empresas.find((e) => e.id === c.empresaId).razonSocial : '')]) }) %>
 <%- include('../../partials/campo', { nombre: 'empresaId', etiqueta: 'Empresa', tipo: 'select', obligatorio: true, opciones: empresas.map((e) => [e.id, e.razonSocial]) }) %>
 <%- include('../../partials/campo', { nombre: 'precioCoste', etiqueta: 'Precio de coste (€)', tipo: 'number', obligatorio: true, atributos: 'min="0" step="0.01"' }) %>
 <%- include('../../partials/campo', { nombre: 'precioVenta', etiqueta: 'Precio de venta (€)', tipo: 'number', atributos: 'min="0" step="0.01"' }) %>
 <%- include('../../partials/campo', { nombre: 'stockMinimo', etiqueta: 'Stock mínimo', tipo: 'number', obligatorio: true, atributos: 'min="0" step="1"', ayuda: 'Al llegar a este valor se genera una alerta. El stock se añade registrando una entrada.' }) %>
 <%- include('../../partials/campo', { nombre: 'descripcion', etiqueta: 'Descripción', tipo: 'textarea', completo: true }) %>
+<%- include('../../partials/campo', { nombre: 'imagenArchivo', etiqueta: 'Imagen', tipo: 'file', valores: {}, completo: true, atributos: 'accept="image/jpeg,image/png,image/webp"', ayuda: 'JPG, PNG o WebP de 2 MB como máximo.' }) %>
+<% if (registro?.archivoImagen) { %>
+  <label class="casillas__opcion"><input type="checkbox" name="quitarImagen" value="si"> Quitar la imagen actual</label>
+<% } %>
 <%- include('../../partials/form-fin', { seccion: 'productos', entidad: 'producto' }) %>
+<% } %>
 
 <%- include('../../partials/fin') %>

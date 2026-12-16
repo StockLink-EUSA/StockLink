@@ -3,6 +3,7 @@
 const config = require('../config');
 const validador = require('../utils/validar');
 const { normalizar } = require('../utils/formato');
+const { sinPermiso } = require('../middlewares/permisos');
 
 module.exports = function crearControlador(seccion) {
   const { nombre, modelo } = seccion;
@@ -47,6 +48,13 @@ module.exports = function crearControlador(seccion) {
     return registro;
   }
 
+  // Para modificar o borrar no basta con ver el registro
+  function buscarModificable(req, id) {
+    const registro = buscarOFallar(req, id);
+    if (seccion.esModificable?.(registro, req) === false) throw sinPermiso();
+    return registro;
+  }
+
   function terminar(req, res, texto, tipo = 'correcto') {
     req.session.aviso = { texto, tipo };
     res.redirect(`/${nombre}`);
@@ -65,17 +73,18 @@ module.exports = function crearControlador(seccion) {
 
   return {
     listar(req, res) {
-      const registro = req.query.editar ? buscarOFallar(req, req.query.editar) : null;
+      if (req.query.editar && !req.puede(`${nombre}.editar`)) throw sinPermiso();
+      const registro = req.query.editar ? buscarModificable(req, req.query.editar) : null;
       pintar(req, res, { registro });
     },
     crear(req, res) {
       guardar(req, res, null);
     },
     actualizar(req, res) {
-      guardar(req, res, buscarOFallar(req, req.params.id));
+      guardar(req, res, buscarModificable(req, req.params.id));
     },
     eliminar(req, res) {
-      const registro = buscarOFallar(req, req.params.id);
+      const registro = buscarModificable(req, req.params.id);
       const impedimento = seccion.impedimentoBorrado?.(registro);
       if (impedimento) return terminar(req, res, impedimento, 'error');
       modelo.eliminar(registro.id);

@@ -9,7 +9,7 @@ module.exports = {
 
   filas(req) {
     const ex = inventario.calcularExistencias();
-    return m.almacenes.todos()
+    return req.misAlmacenes
       .filter(req.enAmbito)
       .map((a) => {
         const ocupadas = inventario.ocupacionAlmacen(a.id, ex);
@@ -22,8 +22,8 @@ module.exports = {
       });
   },
   textoBusqueda: (a) => `${a.nombre} ${a.ciudad} ${a.empresa}`,
-  esVisible: (r, req) => req.esMio(r),
-  opciones: (req) => ({ empresas: req.misEmpresas, categorias: m.categorias.todos() }),
+  esVisible: (r, req) => req.esMiAlmacen(r),
+  opciones: (req) => ({ empresas: req.misEmpresas, categorias: m.categorias.todos().filter(req.esMio) }),
   valoresNuevos: (req) => ({ empresaId: req.empresaActiva?.id }),
 
   validar(v, { req, registro }) {
@@ -35,7 +35,10 @@ module.exports = {
     v.texto('direccion');
     v.texto('ciudad', { obligatorio: true, max: 80 });
     const capacidad = v.numero('capacidad', { obligatorio: true, min: 1, entero: true });
-    v.referencia('categoriaId', m.categorias);
+    v.referencia('categoriaId', m.categorias, { permitido: (c) => c.empresaId === empresa?.id });
+    if (registro && empresa && empresa.id !== registro.empresaId && !req.puede('almacenes.crear')) {
+      v.error('empresaId', 'Solo el gerente puede cambiar la empresa de un almacén.');
+    }
 
     if (!registro) return;
     const ocupadas = inventario.ocupacionAlmacen(registro.id);
@@ -46,6 +49,11 @@ module.exports = {
   },
 
   impedimentoBorrado: (a) => (enUso(a.id) ? `No se puede eliminar ${a.nombre}: tiene stock o movimientos.` : null),
+  alEliminar(a) {
+    for (const u of m.usuarios.todos().filter((x) => x.almacenIds?.includes(a.id))) {
+      m.usuarios.actualizar(u.id, { almacenIds: u.almacenIds.filter((id) => id !== a.id) });
+    }
+  },
 };
 
 function enUso(id) {

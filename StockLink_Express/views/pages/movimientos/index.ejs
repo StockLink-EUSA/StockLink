@@ -31,7 +31,9 @@
             <td class="tabla-datos__celda tabla-datos__celda--numerica"><%= { entrada: '+ ', salida: '− ', traspaso: '' }[f.tipo] %><%= f.cantidad %> uds.</td>
             <td class="tabla-datos__celda"><%= f.usuario %></td>
             <td class="tabla-datos__celda tabla-datos__celda--acciones">
+              <% if (f.modificable) { %>
               <%- include('../../partials/acciones', { seccion: 'movimientos', id: f.id, nombre: f.producto.nombre + ' del ' + formato.fecha(f.fecha) }) %>
+              <% } %>
             </td>
           </tr>
         <% } %>
@@ -45,15 +47,19 @@
   <%- include('../../partials/paginacion') %>
 </section>
 
+<% if (registro || puede('movimientos.crear')) { %>
 <%- include('../../partials/form-inicio', { seccion: 'movimientos', entidad: 'movimiento', titulo: 'Nuevo movimiento' }) %>
-<%- include('../../partials/campo', { nombre: 'tipo', etiqueta: 'Tipo de movimiento', tipo: 'select', obligatorio: true, opciones: [['entrada', 'Entrada'], ['salida', 'Salida'], ['traspaso', 'Traspaso']] }) %>
+<%- include('../../partials/campo', { nombre: 'tipo', etiqueta: 'Tipo de movimiento', tipo: 'select', obligatorio: true, opciones: [['entrada', 'Entrada'], ['salida', 'Salida'], ...(puede('movimientos.traspasar') ? [['traspaso', 'Traspaso']] : [])] }) %>
 <%- include('../../partials/campo', { nombre: 'fecha', etiqueta: 'Fecha', tipo: 'date', obligatorio: true }) %>
 <%- include('../../partials/campo', { nombre: 'productoId', etiqueta: 'Producto', tipo: 'select', obligatorio: true, opciones: productos.map((p) => [p.id, p.nombre + ' (' + p.referencia + ')']) }) %>
 <%- include('../../partials/campo', { nombre: 'almacenId', etiqueta: 'Almacén', tipo: 'select', obligatorio: true, opciones: almacenes.map((a) => [a.id, a.nombre]) }) %>
-<%- include('../../partials/campo', { nombre: 'destinoId', etiqueta: 'Almacén de destino', tipo: 'select', opciones: almacenes.map((a) => [a.id, a.nombre]), ayuda: 'Solo para traspasos.' }) %>
+<% if (puede('movimientos.traspasar')) { %>
+<%- include('../../partials/campo', { nombre: 'destinoId', etiqueta: 'Almacén de destino', tipo: 'select', opciones: destinos.map((a) => [a.id, a.nombre]), ayuda: 'Solo para traspasos.' }) %>
+<% } %>
 <%- include('../../partials/campo', { nombre: 'cantidad', etiqueta: 'Cantidad (uds.)', tipo: 'number', obligatorio: true, atributos: 'min="1" step="1"' }) %>
 <%- include('../../partials/campo', { nombre: 'documento', etiqueta: 'Documento', ayuda: 'Número de pedido o albarán.' }) %>
 <%- include('../../partials/campo', { nombre: 'motivo', etiqueta: 'Motivo', tipo: 'textarea', completo: true }) %>
 <%- include('../../partials/form-fin', { seccion: 'movimientos', entidad: 'movimiento' }) %>
+<% } %>
 
 <%- include('../../partials/fin') %>

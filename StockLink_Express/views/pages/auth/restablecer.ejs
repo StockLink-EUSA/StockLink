@@ -1,0 +1,27 @@
+<%- include('../../partials/acceso-inicio', { titulo: 'Nueva contraseña', descripcion: 'Elige una contraseña nueva para StockLink.', pagina: 'restablecer' }) %>
+      <% if (!valido) { %>
+        <p class="aviso aviso--error" role="alert">El enlace no es válido o ha caducado.</p>
+        <p class="acceso__pie"><a class="acceso__enlace" href="/recuperar">Pedir otro enlace</a></p>
+      <% } else { %>
+      <form class="acceso__formulario" action="/restablecer/<%= codigo %>" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="acceso__cabecera">
+          <h1 class="acceso__encabezado">Nueva contraseña</h1>
+          <p class="acceso__subtitulo">Mínimo 8 caracteres</p>
+        </div>
+        <div class="acceso__campos">
+          <% for (const [id, nombre, texto] of [['contrasena', 'contrasena', 'Contraseña nueva'], ['confirmar-contrasena', 'confirmarContrasena', 'Repite la contraseña']]) { %>
+            <div class="campo">
+              <div class="campo__cabecera">
+                <label class="campo__etiqueta" for="<%= id %>"><%= texto %></label>
+                <button class="campo__alternar" type="button" data-toggle-password="<%= id %>" aria-controls="<%= id %>">Mostrar</button>
+              </div>
+              <input class="campo__entrada" id="<%= id %>" name="<%= nombre %>" type="password" autocomplete="new-password" minlength="8" required>
+              <% if (errores[nombre]) { %><p class="campo__error"><%= errores[nombre] %></p><% } %>
+            </div>
+          <% } %>
+        </div>
+        <button class="boton boton--principal boton--bloque" type="submit">Cambiar contraseña</button>
+      </form>
+      <% } %>
+<%- include('../../partials/acceso-fin') %>

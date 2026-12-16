@@ -1,8 +1,11 @@
 <%
 const enlaces = [
   ['panel', 'Panel de control'], ['productos', 'Productos'], ['categorias', 'Categorías'],
-  ['almacenes', 'Almacenes'], ['movimientos', 'Movimientos'], ['empresas', 'Empresas'],
-];
+  ['almacenes', 'Almacenes'], ['movimientos', 'Movimientos'], ['empresas', 'Empresas'], ['usuarios', 'Usuarios'],
+].filter(([id]) => puede(id + '.ver'));
+if (puede('configuracion.editar')) enlaces.push(['configuracion', 'Configuración']);
+// El administrador no trabaja con el inventario: no necesita elegir empresa
+const eligeEmpresa = puede('panel.ver');
 %>
 <header class="aplicacion__barra-lateral">
   <div class="logo">
@@ -10,7 +13,10 @@ const enlaces = [
     <span class="logo__nombre">StockLink</span>
   </div>
 
-  <nav class="navegacion" aria-label="Navegación principal">
+  <button class="boton boton--fantasma boton--pequeno menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal menu-usuario">Menú</button>
+
+  <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
+    <% if (eligeEmpresa) { %>
     <div class="navegacion__grupo">
       <h2 class="navegacion__titulo">Empresa</h2>
       <!-- Cambiar de empresa modifica la sesión, por eso es un formulario POST -->
@@ -26,16 +32,17 @@ const enlaces = [
           <% for (const e of empresasMenu) { const activa = empresaActiva?.id === e.id; %>
             <li>
               <button class="navegacion__enlace navegacion__boton <%= activa ? 'navegacion__enlace--activo' : '' %>" name="empresaId" value="<%= e.id %>" aria-pressed="<%= activa %>">
-                <span class="navegacion__punto" aria-hidden="true"></span> <%= e.razonSocial %>
+                <span class="navegacion__punto" aria-hidden="true"></span> <%= e.razonSocial %><%= e.estado === 'inactiva' ? ' (inactiva)' : '' %>
               </button>
             </li>
           <% } %>
         </ul>
       </form>
     </div>
+    <% } %>
 
     <div class="navegacion__grupo">
-      <h2 class="navegacion__titulo">Navegación</h2>
+      <h2 class="navegacion__titulo">Secciones</h2>
       <ul class="navegacion__lista">
         <% for (const [id, texto] of enlaces) { %>
           <li>
@@ -51,9 +58,9 @@ const enlaces = [
     </div>
   </nav>
 
-  <div class="usuario">
+  <div class="usuario" id="menu-usuario">
     <span class="usuario__avatar" aria-hidden="true"><%= usuario.nombre.charAt(0).toUpperCase() %></span>
-    <span class="usuario__nombre"><%= usuario.nombre %></span>
+    <a class="usuario__nombre" href="/perfil" title="Mi perfil"><%= usuario.nombre %><span class="usuario__rol"><%= ROLES[usuario.rol] %></span></a>
     <button class="boton boton--fantasma boton--pequeno usuario__accion" type="button" data-theme-toggle aria-label="Cambiar tema">Tema</button>
     <form method="post" action="/logout">
       <input type="hidden" name="_csrf" value="<%= csrf %>">
