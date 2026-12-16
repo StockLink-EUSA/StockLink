@@ -61,8 +61,46 @@ El cálculo de contraste usa la fórmula de luminancia relativa de WCAG y se hiz
 
 ## 6. Limitaciones
 
-- El cálculo de contraste cubre el texto visible fuera del vídeo y de fondos con imagen o degradado; no incluye estados `:hover`, placeholders ni componentes no textuales (1.4.11). Se completará con axe DevTools y WAVE.
-- No se ha hecho todavía la prueba manual con lector de pantalla (NVDA / VoiceOver) ni la comprobación en un segundo navegador, que pide el SOW. Quedan para el apartado 3 (Evaluación y auditoría) junto con las capturas de WAVE, axe y Lighthouse.
+- El cálculo de contraste cubre el texto visible fuera del vídeo y de fondos con imagen o degradado; no incluye estados `:hover`, placeholders ni componentes no textuales (1.4.11). Se completó con Lighthouse y axe-core (apartado 7); WAVE queda pendiente.
+- Siguen pendientes la prueba manual con lector de pantalla (NVDA / VoiceOver), las capturas de WAVE y la comprobación en un segundo navegador que pide el SOW.
 - Las mediciones se hicieron con Chrome. Los archivos CSS compilados se actualizaron junto al SCSS; conviene volver a compilar con Sass para confirmar que coinciden.
 - El texto del `<track>` solo describe el contenido del vídeo decorativo de fondo; el vídeo no lleva audio.
 - Esta corrección se ha aplicado a la web estática. Las vistas EJS de `StockLink_Express` todavía no la incluyen.
+
+## 7. Pruebas con herramientas automáticas (#141)
+
+**Fecha:** 16/12/2026 · **Web:** `Web_StockLink_Sprint4` tal como quedó en `main` tras fusionar la PR #1 · **Tema:** oscuro (el de la web al abrirla)
+
+| Herramienta | Versión | Cómo se ejecutó |
+|---|---|---|
+| Lighthouse (categoría *Accessibility*) | 13.8.0 | Línea de comandos, modo escritorio, Chrome 158 sin interfaz, servidor local |
+| axe-core (el motor de axe DevTools) | 4.x | Chrome 158 con Playwright; etiquetas WCAG 2.0, 2.1 y 2.2 nivel A y AA; se esperó a que acabaran las animaciones antes de medir |
+
+Las tipografías de Google Fonts no se pudieron cargar en el entorno de medida, así que se usó la tipografía de respaldo. No afecta a los cálculos de contraste, que dependen de los colores.
+
+### Resultados
+
+| Página | Lighthouse (0–100) | axe-core: violaciones | Pruebas superadas (axe) |
+|---|---|---|---|
+| login | **100** | Ninguna | 24 |
+| register | **100** | Ninguna | 24 |
+| dashboard | **100** | Ninguna | 28 |
+| productos | **97** | `color-contrast` (2 elementos) | 30 |
+| categorias | **96** | `color-contrast` (2 elementos) | 28 |
+| almacenes | **97** | `color-contrast` (2 elementos) | 29 |
+| movimientos | **97** | `color-contrast` (2 elementos) | 30 |
+| empresas | **97** | `color-contrast` (2 elementos) | 29 |
+
+### Qué hay detrás de la única incidencia
+
+Las dos herramientas coinciden: el único fallo son los dos botones de paginación desactivados de cada listado (`.paginacion__enlace--desactivado`, texto `#505966` sobre `#141a24`, relación 2,46:1, tamaño 9 px). Es el mismo caso que ya recogía el apartado 5 con mi script.
+
+- **WCAG 1.4.3 exceptúa el texto de los componentes de interfaz inactivos**, por lo que no constituye un fallo de conformidad. Las herramientas lo marcan porque la paginación es un `<span>` y no un control con el atributo `disabled`.
+- La causa en el código es `opacity: 0.5` en `_listados.scss`, que atenúa el texto contra el fondo.
+- **Mejora opcional** (no aplicada en esta entrega): sustituir esa opacidad por un color con ≥ 4,5:1 o marcar el elemento con `aria-disabled="true"`, para que Lighthouse y axe dejen de avisar.
+
+### Conclusiones
+
+1. En las 8 páginas no hay ningún fallo de nombres accesibles, etiquetas de formulario, idioma, estructura de encabezados, landmarks ni texto alternativo.
+2. Las 3 páginas de acceso y panel puntúan 100 en Lighthouse; las 5 de listados puntúan entre 96 y 97, solo por el caso anterior.
+3. Las pruebas automáticas detectan una parte de los problemas. Siguen pendientes WAVE, la prueba con lector de pantalla y la comprobación en el tema claro con estas herramientas.
