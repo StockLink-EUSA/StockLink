@@ -23,6 +23,7 @@
 </head>
 
 <body class="pagina-acceso">
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido principal</a>
 
   <!-- Cabecera de las pantallas de acceso -->
   <header class="cabecera-acceso">
@@ -42,7 +43,7 @@
     </nav>
   </header>
 
-  <main class="acceso">
+  <main class="acceso" id="contenido" tabindex="-1">
 
     <!-- Lado izquierdo: misma presentación de marca que en login.html (contenido duplicado a propósito, por simplicidad del wireframe) -->
     <section class="acceso__presentacion" aria-label="Presentación de StockLink">
@@ -53,6 +54,7 @@
           poster="assets/media/fondo-acceso.webp" data-fondo-video>
           <source src="assets/media/fondo-acceso.webm" type="video/webm">
           <source src="assets/media/fondo-acceso.mp4" type="video/mp4">
+          <track kind="captions" src="assets/media/fondo-acceso.es.vtt" srclang="es" label="Español">
         </video>
       </div>
 

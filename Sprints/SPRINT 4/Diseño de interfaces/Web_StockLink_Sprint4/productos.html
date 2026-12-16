@@ -13,9 +13,12 @@
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="alternate stylesheet" href="assets/css/light.css" title="Claro">
+    <!-- Cambio de tema claro/oscuro (el botón "Tema" no funcionaba en esta página) -->
+    <script src="js/tema.js" defer></script>
 </head>
 
 <body>
+  <a class="saltar-enlace" href="#contenido">Saltar al contenido principal</a>
 
     <div class="aplicacion">
 
@@ -158,7 +161,7 @@
         <!-- Contenido principal -->
         <div class="aplicacion__principal">
 
-        <main class="aplicacion__contenido">
+        <main class="aplicacion__contenido" id="contenido" tabindex="-1">
 
             <header class="aplicacion__cabecera">
 
@@ -905,4 +908,4 @@
 
 </body>
 
-</html>
+</html>

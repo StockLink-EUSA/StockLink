@@ -36,3 +36,28 @@
 .u-mono {
   font-family: $fuente-mono;
 }
+
+// Enlace para saltar la navegación (WCAG 2.4.1): solo se ve al recibir el foco con Tab
+.saltar-enlace {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--sl-on-primary);
+  background: var(--sl-primary);
+  border-radius: 0.5rem;
+  text-decoration: none;
+
+  &:focus {
+    top: 1rem;
+    outline: 2px solid var(--sl-text);
+    outline-offset: 2px;
+  }
+}
+
+// El <main> recibe el foco al usar el enlace, pero no es interactivo: sin contorno
+main[tabindex="-1"]:focus {
+  outline: none;
+}
