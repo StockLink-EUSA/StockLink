@@ -10,7 +10,11 @@ sequenceDiagram
     U->>E: POST /login (email, password, _csrf)
     E->>C: cabeceras de seguridad, express-session, csrf
     C-->>E: token CSRF válido
-    E->>A: soloInvitados → entrar()
+    E->>E: soloInvitados → intentosLogin
+    alt bloqueado (5 fallos en 15 min)
+        E-->>U: 429 "Demasiados intentos. Espera 15 minutos..."
+    end
+    E->>A: entrar()
     A->>A: validar email
     A->>M: buscar usuario por email
     M-->>A: usuario (o nada)
