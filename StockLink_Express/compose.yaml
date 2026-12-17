@@ -3,13 +3,24 @@ services:
     build: .
     ports:
       - "3000:3000"
+
     environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+
       SESSION_SECRET: ${SESSION_SECRET:?Define SESSION_SECRET en el archivo .env}
+
+      COOKIE_SEGURA: ${COOKIE_SEGURA:-false}
+
       APP_URL: ${APP_URL:-http://localhost:3000}
+
       SMTP_URL: ${SMTP_URL:-}
       MAIL_FROM: ${MAIL_FROM:-StockLink <no-responder@stocklink.es>}
+
     volumes:
       - datos:/app/data
+
     restart: unless-stopped
+
 volumes:
   datos:
