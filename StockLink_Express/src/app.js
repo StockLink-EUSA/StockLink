@@ -36,6 +36,26 @@ module.exports = function crearApp() {
     cookie: { httpOnly: true, sameSite: 'lax', secure: config.cookieSegura, maxAge: 8 * 60 * 60 * 1000 },
   }));
   // Los formularios de producto pueden llevar una imagen
+  app.get('/robots.txt', (req, res) => {
+    const base = process.env.BASE_URL || 'http://localhost:3000';
+    res.type('text/plain').send(`User-agent: *\nDisallow:\nSitemap: ${base}/sitemap.xml\n`);
+  });
+  app.get('/sitemap.xml', (req, res) => {
+    const base = process.env.BASE_URL || 'http://localhost:3000';
+    const paginas = ['/']; // añade aquí tus páginas públicas, p. ej. '/contacto'
+
+    const urls = paginas
+      .map((ruta) => `  <url><loc>${base}${ruta}</loc></url>`)
+      .join('\n');
+
+    res.type('application/xml').send(
+  `<?xml version="1.0" encoding="UTF-8"?>
+  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  ${urls}
+  </urlset>`
+    );
+  });
+
   app.post(['/productos', '/productos/:id'], imagenes.recibir);
   app.use(csrf);
 
