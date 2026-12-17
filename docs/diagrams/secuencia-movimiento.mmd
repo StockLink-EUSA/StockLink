@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor U as Empleado / Encargado / Gerente
+    participant E as Express (app.js)
+    participant S as requiereSesion + contexto
+    participant P as autorizar('movimientos.crear')
+    participant K as crearControlador
+    participant V as movimientos.validar
+    participant I as models/inventario
+    participant D as models + store.js (db.json)
+
+    U->>E: POST /movimientos (tipo, producto, almacén, cantidad, _csrf)
+    E->>S: sesión válida y csrf correcto
+    S->>S: calcular empresas y almacenes del usuario (alcance por rol)
+    S->>P: comprobar permiso del rol (permisos.js)
+    alt rol sin permiso
+        P-->>U: 403 "No tienes permiso"
+    else con permiso
+        P->>K: crear()
+        K->>V: validar(datos)
+        V->>D: buscar producto y almacenes
+        V->>V: el almacén debe ser mío y de la empresa del producto, empresa activa
+        V->>I: comprobarMovimientos(existentes + nuevo)
+        I-->>V: stock negativo / capacidad superada / correcto
+        alt datos no válidos
+            K-->>U: 422 formulario con errores por campo
+        else válido
+            K->>D: crear movimiento (+ usuario y usuarioId)
+            D->>D: escribir db.json.tmp y renombrar a db.json
+            K->>S: aviso "Registro creado." en la sesión
+            K-->>U: 302 /movimientos
+            U->>E: GET /movimientos
+            E-->>U: 200 listado con el movimiento nuevo
+        end
+    end
