@@ -8,7 +8,9 @@
 .aplicacion {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: 1fr;
+  // minmax(0, 1fr): la columna puede encoger y las tablas hacen scroll
+  // dentro de su contenedor en vez de ensanchar toda la página (WCAG 1.4.4)
+  grid-template-columns: minmax(0, 1fr);
 
   // Desde tablet, la barra lateral va a la izquierda
   @include desde($ancho-tablet) {
