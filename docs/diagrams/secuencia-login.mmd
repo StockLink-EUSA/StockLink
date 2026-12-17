@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuario (navegador)
+    participant E as Express (app.js)
+    participant C as csrf + sesión
+    participant A as controllers/auth.js
+    participant M as models/usuarios (store.js)
+    participant B as bcryptjs
+
+    U->>E: POST /login (email, password, _csrf)
+    E->>C: cabeceras de seguridad, express-session, csrf
+    C-->>E: token CSRF válido
+    E->>E: soloInvitados → intentosLogin
+    alt bloqueado (5 fallos en 15 min)
+        E-->>U: 429 "Demasiados intentos. Espera 15 minutos..."
+    end
+    E->>A: entrar()
+    A->>A: validar email
+    A->>M: buscar usuario por email
+    M-->>A: usuario (o nada)
+    A->>B: compare(password, hash)
+    B-->>A: coincide / no coincide
+    alt usuario inexistente o contraseña incorrecta
+        A-->>U: 401 login.ejs "Email o contraseña incorrectos."
+    else cuenta inactiva
+        A-->>U: 401 login.ejs "Tu cuenta está desactivada."
+    else credenciales correctas
+        A->>C: session.regenerate()
+        A->>C: guardar usuarioId en la sesión
+        A-->>U: 302 /panel + cookie stocklink.sid (httpOnly)
+        U->>E: GET /panel
+        E->>A: requiereSesion → contexto → panel.ver
+        A-->>U: 200 panel (HTML renderizado con EJS)
+    end
