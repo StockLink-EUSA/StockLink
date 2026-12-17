@@ -1,0 +1,20 @@
+flowchart LR
+    N[Navegador<br/>HTML + CSS + JS]
+    subgraph Contenedor Docker - Node 22
+      direction TB
+      MW[Middlewares<br/>cabeceras, sesión, CSRF,<br/>auth, contexto, permisos, errores]
+      R[routes/<br/>auth, index, crud]
+      C[controllers/<br/>crearControlador + 1 por sección]
+      MO[models/<br/>crearModelo, inventario]
+      ST[(data/store.js<br/>db.json + imágenes)]
+      V[views/ EJS<br/>pages + partials]
+      PUB[public/<br/>CSS, JS, imágenes, vídeo]
+    end
+    SMTP[Servidor SMTP<br/>opcional]
+    N -->|HTTP: formularios y GET| MW
+    MW --> R --> C
+    C --> MO --> ST
+    C --> V
+    V -->|HTML| N
+    N -->|archivos estáticos| PUB
+    C -.->|nodemailer: recuperar contraseña| SMTP
