@@ -1,12 +1,15 @@
-<% if (producto.archivoImagen) { %>
-  <span class="producto__miniatura">
-    <img src="/productos/<%= producto.id %>/imagen?v=<%= producto.archivoImagen.slice(0, 8) %>" alt="<%= producto.nombre %>" width="40" height="40" loading="lazy" decoding="async">
-  </span>
-<% } else if (producto.imagen) { %>
-  <picture class="producto__miniatura">
-    <source srcset="/img/productos/<%= producto.imagen %>.avif" type="image/avif">
-    <img src="/img/productos/<%= producto.imagen %>.webp" alt="<%= producto.imagenAlt %>" width="40" height="40" loading="lazy" decoding="async">
-  </picture>
+<%# Miniatura de producto. Al hacer clic se muestra ampliada (js/ampliar.js); sin JavaScript el enlace abre la imagen grande. %>
+<% if (producto.archivoImagen) { const grande = `/productos/${producto.id}/imagen?v=${producto.archivoImagen.slice(0, 8)}`; %>
+  <a class="producto__miniatura producto__ampliar" href="<%= grande %>" data-ampliar target="_blank" rel="noopener" aria-label="Ampliar imagen de <%= producto.nombre %>">
+    <img src="<%= grande %>" alt="<%= producto.nombre %>" title="<%= producto.nombre %>" width="40" height="40" loading="lazy" decoding="async">
+  </a>
+<% } else if (producto.imagen) { const base = `/img/productos/${producto.imagen}`; %>
+  <a class="producto__miniatura producto__ampliar" href="<%= base %>-1200.webp" data-ampliar target="_blank" rel="noopener" aria-label="Ampliar imagen de <%= producto.nombre %>">
+    <picture>
+      <source srcset="<%= base %>.avif" type="image/avif">
+      <img src="<%= base %>.webp" alt="<%= producto.imagenAlt %>" title="<%= producto.nombre %>" width="40" height="40" loading="lazy" decoding="async">
+    </picture>
+  </a>
 <% } else { %>
   <span class="producto__miniatura producto__miniatura--vacia" aria-hidden="true"><%= producto.nombre.charAt(0) %></span>
 <% } %>

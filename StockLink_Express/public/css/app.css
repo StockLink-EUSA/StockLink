@@ -17,6 +17,24 @@
 .producto__miniatura img { width: 100%; height: 100%; object-fit: cover; }
 .producto__miniatura--vacia { color: var(--sl-text-muted); font-weight: 600; }
 
+/* Miniatura clicable: abre la imagen ampliada (js/ampliar.js) */
+.producto__miniatura picture { display: block; width: 100%; height: 100%; }
+a.producto__ampliar { cursor: zoom-in; transition: border-color 0.15s ease; }
+a.producto__ampliar:hover { border-color: var(--sl-primary); text-decoration: none; }
+a.producto__ampliar:focus-visible { outline: 2px solid var(--sl-primary); outline-offset: 2px; }
+
+/* Ventana con la imagen ampliada */
+.ampliada { padding: 0; max-width: 92vw; max-height: 92vh; overflow: hidden; color: var(--sl-text); background: var(--sl-bg-panel); border: 1px solid var(--sl-border); border-radius: 8px; cursor: zoom-out; }
+.ampliada::backdrop { background: rgb(0 0 0 / 0.8); }
+.ampliada__figura { display: grid; margin: 0; }
+.ampliada__imagen { display: block; min-width: min(18rem, 80vw); min-height: 12rem; max-width: min(92vw, 75rem); max-height: calc(92vh - 3.5rem); object-fit: contain; background: var(--sl-bg-input); }
+.ampliada__pie { padding: 0.75rem 1rem; font-size: 0.875rem; text-align: center; }
+.ampliada__cerrar { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; font-size: 1.5rem; line-height: 1; color: #fff; background: rgb(0 0 0 / 0.6); border: 0; border-radius: 50%; cursor: pointer; }
+.ampliada__cerrar:hover { background: rgb(0 0 0 / 0.85); }
+.ampliada__cerrar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Con la imagen abierta no se desplaza la página de fondo */
+html:has(.ampliada[open]) { overflow: hidden; }
+
 .saltar { position: absolute; left: -999rem; }
 .saltar:focus { left: 1rem; top: 1rem; z-index: 10; padding: 0.5rem 1rem; background: var(--sl-primary); color: var(--sl-on-primary); }
 

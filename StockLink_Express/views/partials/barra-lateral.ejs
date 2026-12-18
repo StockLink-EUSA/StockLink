@@ -9,11 +9,14 @@ const eligeEmpresa = puede('panel.ver');
 %>
 <header class="aplicacion__barra-lateral">
   <div class="logo">
-    <img class="logo__icono" src="/svg/logo.svg" alt="" aria-hidden="true">
+    <img class="logo__icono" src="/svg/logo.svg" alt="" aria-hidden="true" title="StockLink">
     <span class="logo__nombre">StockLink</span>
   </div>
 
-  <button class="boton boton--fantasma boton--pequeno menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal menu-usuario">Menú</button>
+  <!-- Botón hamburguesa: solo se ve en móvil y lo activa js/menu.js -->
+  <button class="boton boton--fantasma menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal menu-usuario" aria-label="Abrir menú">
+    <span class="menu-boton__barras" aria-hidden="true"></span>
+  </button>
 
   <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
     <% if (eligeEmpresa) { %>

@@ -65,10 +65,83 @@
 }
 
 // ---------- Menú plegable (solo en móvil) ----------
-// El botón no se ve salvo que js/menu.js active el plegado.
+// El botón hamburguesa no se ve salvo que js/menu.js active el plegado.
 // Sin JavaScript, el menú aparece completo.
+// (Se escribe .boton.menu-boton para ganar en especificidad a .boton)
 .boton.menu-boton {
   display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+
+// Las tres rayas: la del medio es el propio span; la de arriba y la de abajo
+// son sus pseudoelementos. Al abrir el menú se convierten en una X.
+.menu-boton__barras,
+.menu-boton__barras::before,
+.menu-boton__barras::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  background: currentcolor;
+  border-radius: $radio-total;
+}
+
+.menu-boton__barras {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+
+  &::before {
+    top: -6px;
+  }
+
+  &::after {
+    top: 6px;
+  }
+
+  @include con-movimiento {
+    transition: background-color $transicion;
+
+    &::before,
+    &::after {
+      transition:
+        top $transicion,
+        transform $transicion;
+    }
+  }
+}
+
+.menu-boton[aria-expanded="true"] .menu-boton__barras {
+  background: transparent;
+
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+// El menú aparece deslizándose suavemente desde la barra
+@keyframes desplegar-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: ($ancho-tablet - 0.02rem)) {
@@ -99,6 +172,10 @@
       .navegacion,
       .usuario {
         width: 100%;
+
+        @include con-movimiento {
+          animation: desplegar-menu 0.18s ease;
+        }
       }
     }
   }
