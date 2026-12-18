@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Solo las paginas publicas: el resto de StockLink es privado (ver robots.txt).
+     Cambia localhost:3000 por el dominio real. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>http://localhost:3000/login.html</loc></url>
-  <url><loc>http://localhost:3000/productos.html</loc></url>
-  <!-- una entrada por cada vista -->
+  <url>
+    <loc>https://localhost:3000/login</loc>
+  </url>
+  <url>
+    <loc>https://localhost:3000/registro</loc>
+  </url>
 </urlset>
